@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Idea Validator</title><script src="/config.js"></script></head>
+<body style="font-family:system-ui;max-width:720px;margin:40px auto">
+  <h1>Idea Generator with Go / No-Go</h1>
+  <p>Phase 1 placeholder UI. The React app replaces this in Phase 3.</p>
+  <button onclick="call('/health')">Check API</button>
+  <button onclick="call('/verdict/demo')">Run demo verdict (UI → gateway → verdict)</button>
+  <pre id="out"></pre>
+  <script>
+    async function call(path) {
+      const out = document.getElementById("out");
+      try {
+        const r = await fetch(window.APP_CONFIG.API_BASE + path);
+        out.textContent = JSON.stringify(await r.json(), null, 2);
+      } catch (e) { out.textContent = "Error: " + e; }
+    }
+  </script>
+</body>
+</html>
