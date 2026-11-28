@@ -1,0 +1,11 @@
+# Screenshot checklist (Description §6.3): tick as you go
+- [ ] 01 Protected main (branch rule) + a PR with required checks
+- [ ] 02 Merge-conflict PR (conflict shown) and 03 resolved/merged
+- [ ] 04 Green GitHub Actions run / 05 failing GitHub Actions run
+- [ ] 06 Green Jenkins run / 07 failing Jenkins run
+- [ ] 08 All pods running (`kubectl get pods -n idea-validator`)
+- [ ] 09 Rollout and 10 rollback
+- [ ] 11 NetworkPolicy test (non-M5 fails, M5 works)
+- [ ] 12 UI: profile, 13 Discover results, 14 verdict card, 15 challenge, 16 what-if version 2, 17 INSUFFICIENT EVIDENCE
+- [ ] 18 A trace, 19 the dashboard, 20 a drift report
+- [ ] 21 Retrieval result, 22 fine-tuning comparison

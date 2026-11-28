@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+dist/
+*.gguf
+*.safetensors
+data/raw/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+jenkins-kubeconfig
