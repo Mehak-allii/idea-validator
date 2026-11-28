@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ui
+  namespace: idea-validator
+spec:
+  selector: { app: ui }
+  ports: [{ port: 80, targetPort: 8080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ui
+  namespace: idea-validator
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector: { matchLabels: { app: ui } }
+  template:
+    metadata: { labels: { app: ui, tier: web } }
+    spec:
+      securityContext: { runAsNonRoot: true }
+      containers:
+      - name: ui
+        image: localhost:5000/idea-ui:TAG
+        imagePullPolicy: IfNotPresent
+        env: [{ name: API_BASE, value: /api }]
+        ports: [{ containerPort: 8080 }]
+        readinessProbe: { httpGet: { path: /ready, port: 8080 } }
+        livenessProbe:  { httpGet: { path: /health, port: 8080 } }
+        resources:
+          requests: { cpu: 20m, memory: 32Mi }
+          limits:   { cpu: 200m, memory: 128Mi }
