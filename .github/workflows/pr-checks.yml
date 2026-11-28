@@ -1,8 +1,42 @@
 name: pr-checks
-on: pull_request
+on:
+  pull_request:
+  push:
+    branches: [main]
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo "placeholder - full checks arrive in Phase 1"
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-dev.txt
+      - name: Lint and type checks
+        run: ./scripts/lint.sh
+      - name: Unit tests (all services, incl. Verdict Engine)
+        run: ./scripts/test_all.sh
+
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Kubernetes manifests
+        run: |
+          curl -sL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+          kubectl kustomize k8s/base | sed 's/:TAG/:ci/g' | ./kubeconform -strict -summary -ignore-missing-schemas
+
+  docker:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [gateway, ui, orchestrator, scouts, tools, kb, analyst, ideation, validators, scorer, verdict, critic, agentops]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t ${{ matrix.service }}:${{ github.sha }} services/${{ matrix.service }}
+      - name: Install Trivy
+        run: curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
+      - name: Scan image (fail on CRITICAL)
+        run: trivy image --exit-code 1 --severity CRITICAL --ignore-unfixed --no-progress ${{ matrix.service }}:${{ github.sha }}
