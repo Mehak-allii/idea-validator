@@ -108,3 +108,4 @@ The rules live in `config/verdict.json`. They are deployed as the `verdict-confi
 | Roshail | M1 UI and gateway, M2, M4, M5, M6i ingestion, retrieval queries, GitHub Actions |
 
 See `docs/contribution.md` and `docs/ai-usage-log.md`.
+
