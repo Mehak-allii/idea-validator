@@ -1,0 +1,42 @@
+# Local development only. Deployment target is Kubernetes (k8s/).
+name: idea-validator
+x-svc: &svc
+  env_file: [.env]
+  restart: unless-stopped
+  depends_on: [postgres, redis]
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg16          # Postgres + pgvector (vector store)
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ideas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devpassword}
+      POSTGRES_DB: ${POSTGRES_DB:-ideas}
+    ports: ["5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7.4.1-alpine
+    ports: ["6379:6379"]
+
+  gateway:      { <<: *svc, build: services/gateway,      ports: ["8001:8000"], environment: { VERDICT_URL: "http://verdict:8000" } }
+  orchestrator: { <<: *svc, build: services/orchestrator, ports: ["8003:8000"] }
+  tools:        { <<: *svc, build: services/tools,        ports: ["8005:8000"] }
+  kb:           { <<: *svc, build: services/kb,           ports: ["8006:8000"] }
+  analyst:      { <<: *svc, build: services/analyst,      ports: ["8007:8000"] }
+  ideation:     { <<: *svc, build: services/ideation,     ports: ["8008:8000"] }
+  validators:   { <<: *svc, build: services/validators,   ports: ["8009:8000"] }
+  scorer:       { <<: *svc, build: services/scorer,       ports: ["8010:8000"] }
+  verdict:
+    <<: *svc
+    build: services/verdict
+    ports: ["8011:8000"]
+    volumes: ["./config/verdict.json:/app/config/verdict.json:ro"]
+  critic:       { <<: *svc, build: services/critic,       ports: ["8012:8000"] }
+  agentops:     { <<: *svc, build: services/agentops,     ports: ["8013:8000"] }
+  ui:
+    build: services/ui
+    environment: { API_BASE: "http://localhost:8001" }
+    ports: ["8080:8080"]
+
+volumes:
+  pgdata:

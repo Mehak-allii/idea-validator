@@ -1,0 +1,77 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scout-hn
+  namespace: idea-validator
+spec:
+  schedule: "0 */6 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata: { labels: { app: scouts, tier: app } }
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true }
+          containers:
+          - name: scout
+            image: localhost:5000/idea-scouts:TAG
+            imagePullPolicy: IfNotPresent
+            command: ["python", "-m", "src.cli", "--source", "hn"]
+            envFrom: [{ configMapRef: { name: app-config } }]
+            resources:
+              requests: { cpu: 50m, memory: 64Mi }
+              limits:   { cpu: 300m, memory: 256Mi }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scout-github
+  namespace: idea-validator
+spec:
+  schedule: "30 */6 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata: { labels: { app: scouts, tier: app } }
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true }
+          containers:
+          - name: scout
+            image: localhost:5000/idea-scouts:TAG
+            imagePullPolicy: IfNotPresent
+            command: ["python", "-m", "src.cli", "--source", "github"]
+            envFrom: [{ configMapRef: { name: app-config } }]
+            resources:
+              requests: { cpu: 50m, memory: 64Mi }
+              limits:   { cpu: 300m, memory: 256Mi }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scout-producthunt
+  namespace: idea-validator
+spec:
+  schedule: "0 3 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata: { labels: { app: scouts, tier: app } }
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true }
+          containers:
+          - name: scout
+            image: localhost:5000/idea-scouts:TAG
+            imagePullPolicy: IfNotPresent
+            command: ["python", "-m", "src.cli", "--source", "producthunt"]
+            envFrom: [{ configMapRef: { name: app-config } }]
+            resources:
+              requests: { cpu: 50m, memory: 64Mi }
+              limits:   { cpu: 300m, memory: 256Mi }
