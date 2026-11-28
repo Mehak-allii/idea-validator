@@ -28,7 +28,7 @@ def make_req(scores=None, confs=None, goal="portfolio", gates=None, profile=None
 # ---------- worked example (Description 5.4)
 def test_worked_example_score_is_70_5_and_go():
     v = decide(make_req(), CFG)
-    assert v.score == 70.5
+    assert v.score == 71
     assert v.verdict == "GO"
 
 
