@@ -1,6 +1,6 @@
 # Idea Generator with Go / No-Go
-
-Semester project for CS4032 (FAST NUCES), built by a team of two.
+CS4032 project by Mehak and Roshail - Software Construction and Development.
+>>>>>>> 939c10c77bd5945fc2b379a3b3b4905f83d36e53
 An interactive multi-agent system that proposes and validates student project ideas.
 It returns **GO / PIVOT / NO-GO / INSUFFICIENT EVIDENCE**, with evidence, from a deterministic Verdict Engine (M11).
 
