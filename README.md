@@ -1,6 +1,6 @@
 # Idea Generator with Go / No-Go
 
-CS4032 Software Construction and Development, semester project.
+CS4032 project by Mehak and Roshail - Software Construction and Development.
 An interactive multi-agent system that proposes and validates student project ideas.
 It returns **GO / PIVOT / NO-GO / INSUFFICIENT EVIDENCE**, with evidence, from a deterministic Verdict Engine (M11).
 
