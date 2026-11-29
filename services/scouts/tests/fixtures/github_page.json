@@ -1,0 +1,4 @@
+{"items": [
+  {"full_name": "acme/studybuddy", "description": "Flashcards and spaced repetition for students", "html_url": "https://github.com/acme/studybuddy", "stargazers_count": 1200, "language": "TypeScript", "topics": ["education", "flashcards"], "created_at": "2024-05-01T00:00:00Z"},
+  {"full_name": "acme/empty", "description": null, "html_url": "https://github.com/acme/empty", "stargazers_count": 40, "topics": []}
+]}
