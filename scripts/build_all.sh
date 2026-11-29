@@ -7,7 +7,8 @@ TAG="${1:-$(git rev-parse --short=7 HEAD)}"
 REG="${REGISTRY:-localhost:5000}"
 while read -r svc; do
   [ -z "$svc" ] && continue
-  echo ">>> building $svc:$TAG"
-  docker build -t "$REG/idea-$svc:$TAG" "services/$svc"
+  ctx="services/$svc"; [ -d "$ctx" ] || ctx="jobs/$svc"
+  echo ">>> building $svc:$TAG from $ctx"
+  docker build -t "$REG/idea-$svc:$TAG" "$ctx"
 done < scripts/services.txt
 echo "built all images with tag $TAG"

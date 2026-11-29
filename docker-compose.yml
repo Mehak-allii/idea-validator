@@ -31,6 +31,12 @@ services:
     build: services/verdict
     ports: ["8011:8000"]
     volumes: ["./config/verdict.json:/app/config/verdict.json:ro"]
+  ingestion:
+    <<: *svc
+    build: jobs/ingestion
+    restart: "no"
+    profiles: ["jobs"]
+    volumes: ["./data:/data"]
   critic:       { <<: *svc, build: services/critic,       ports: ["8012:8000"] }
   agentops:     { <<: *svc, build: services/agentops,     ports: ["8013:8000"] }
   ui:
