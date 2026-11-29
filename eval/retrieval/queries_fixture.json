@@ -1,0 +1,128 @@
+{
+ "description": "Hand-written queries over the 60-card fixture; relevant = cards a human judged correct.",
+ "queries": [
+  {
+   "query": "tool that reminds freelancers to chase unpaid invoices",
+   "relevant": [
+    "fx_ledgerly",
+    "fx_freelanceos"
+   ]
+  },
+  {
+   "query": "help students memorise material before exams",
+   "relevant": [
+    "fx_studybuddy",
+    "fx_examprep"
+   ]
+  },
+  {
+   "query": "find flaky tests in continuous integration",
+   "relevant": [
+    "fx_flakyhunter"
+   ]
+  },
+  {
+   "query": "summarise meetings and list action items",
+   "relevant": [
+    "fx_meetnotes"
+   ]
+  },
+  {
+   "query": "chat with my PDF files using an LLM",
+   "relevant": [
+    "fx_docchat"
+   ]
+  },
+  {
+   "query": "book appointments at a small clinic online",
+   "relevant": [
+    "fx_clinicq"
+   ]
+  },
+  {
+   "query": "keep stock levels in sync across online marketplaces",
+   "relevant": [
+    "fx_shopsync"
+   ]
+  },
+  {
+   "query": "detect leaked secrets and API keys in code",
+   "relevant": [
+    "fx_secretscan"
+   ]
+  },
+  {
+   "query": "convert natural language questions to SQL",
+   "relevant": [
+    "fx_sqlbuddy"
+   ]
+  },
+  {
+   "query": "monitor spending and latency of AI agents",
+   "relevant": [
+    "fx_agentops"
+   ]
+  },
+  {
+   "query": "split rent and bills with roommates",
+   "relevant": [
+    "fx_splitpot"
+   ]
+  },
+  {
+   "query": "teachers creating graded quizzes from slides",
+   "relevant": [
+    "fx_quizforge"
+   ]
+  },
+  {
+   "query": "block distractions to do deep focused work",
+   "relevant": [
+    "fx_focusflow"
+   ]
+  },
+  {
+   "query": "schedule posts on social networks",
+   "relevant": [
+    "fx_socialplan"
+   ]
+  },
+  {
+   "query": "warn users about phishing websites",
+   "relevant": [
+    "fx_phishguard"
+   ]
+  },
+  {
+   "query": "restaurant ordering and staff scheduling software",
+   "relevant": [
+    "fx_tablepos",
+    "fx_shiftly"
+   ]
+  },
+  {
+   "query": "improve my CV for a specific job",
+   "relevant": [
+    "fx_resumefix"
+   ]
+  },
+  {
+   "query": "budgeting for university students with little money",
+   "relevant": [
+    "fx_budgetbee"
+   ]
+  },
+  {
+   "query": "review code changes in pull requests automatically",
+   "relevant": [
+    "fx_prreview"
+   ]
+  },
+  {
+   "query": "remind old patients to take their medicine",
+   "relevant": [
+    "fx_medremind"
+   ]
+  }
+ ]
+}

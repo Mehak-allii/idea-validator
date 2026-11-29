@@ -22,3 +22,5 @@ data:
   BUDGET_MAX_PAGES: "30"
   BUDGET_MAX_COST_USD: "0.05"
   RUBRICS_VERSION: r1
+  EMBEDDER: fastembed
+  RERANKER: fastembed
