@@ -11,3 +11,4 @@ data/raw/
 .pytest_cache/
 .ruff_cache/
 jenkins-kubeconfig
+eval/results/*.csv
