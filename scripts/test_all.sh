@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 fail=0
-for d in services/*/; do
+for d in services/*/ jobs/*/; do
   [ -d "$d/tests" ] || continue
   echo ">>> $d"
   (cd "$d" && python -m pytest -q) || fail=1
