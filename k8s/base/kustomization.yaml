@@ -21,4 +21,5 @@ resources:
   - ingress.yaml
   - hpa-gateway.yaml
   - cronjobs-scouts.yaml
+  - ingestion.yaml
   - networkpolicy.yaml
