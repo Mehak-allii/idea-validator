@@ -1,0 +1,5 @@
+{"hits": [
+  {"objectID": "101", "title": "Show HN: Ledgerly – Invoice tracking for freelancers", "url": "https://ledgerly.example.com", "created_at": "2026-10-02T10:00:00Z", "created_at_i": 1790000000, "story_text": "<p>Freelancers lose track of unpaid invoices.</p>"},
+  {"objectID": "102", "title": "Show HN: I built a CLI to debug flaky CI tests", "url": null, "created_at": "2026-10-01T09:00:00Z", "created_at_i": 1789990000, "story_text": ""},
+  {"objectID": "103", "title": "", "url": "https://x.example.com", "created_at": "2026-10-01T08:00:00Z", "created_at_i": 1789980000}
+]}
