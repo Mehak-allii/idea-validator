@@ -1,0 +1,25 @@
+{
+ "description": "20 hand-written queries over the REAL knowledge base. Run run_eval.py --live to get the top 5 per query, judge each result (1 = relevant, 0 = not) in the CSV, then run --score.",
+ "queries": [
+  "invoice and payment tracking for freelancers",
+  "flashcards or spaced repetition for students",
+  "AI tool that summarises meetings",
+  "open source alternative to Notion",
+  "self hosted analytics without cookies",
+  "detect flaky tests in CI",
+  "chat with your documents using RAG",
+  "personal finance budgeting app",
+  "habit tracker with streaks",
+  "monitor LLM cost and latency in production",
+  "password manager with end to end encryption",
+  "schedule social media posts",
+  "tool for teachers to create quizzes",
+  "mock API server for frontend development",
+  "applicant tracking system for startups",
+  "mental health journaling app",
+  "inventory sync for online sellers",
+  "convert natural language to SQL",
+  "language learning by speaking practice",
+  "time tracking for remote teams"
+ ]
+}

@@ -1,0 +1,1 @@
+{"note": "Gate for CI on the 60-card fixture. Raise these after a green run so quality can only go up.", "hybrid_rerank": {"recall@5": 0.80, "mrr@10": 0.60}}
