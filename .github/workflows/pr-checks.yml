@@ -14,8 +14,34 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - name: Lint and type checks
         run: ./scripts/lint.sh
-      - name: Unit tests (all services, incl. Verdict Engine)
+      - name: Unit tests (all services and jobs, incl. Verdict Engine)
         run: ./scripts/test_all.sh
+
+  retrieval:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.0-pg16
+        env: { POSTGRES_USER: ideas, POSTGRES_PASSWORD: ci, POSTGRES_DB: ideas }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ideas" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://ideas:ci@localhost:5432/ideas
+      EMBEDDER: fastembed
+      RERANKER: fastembed
+      FASTEMBED_CACHE_PATH: /home/runner/.cache/fastembed
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with:
+          path: /home/runner/.cache/fastembed
+          key: fastembed-bge-small-minilm-v1
+      - run: pip install -r requirements-dev.txt -r services/kb/requirements.txt -r jobs/ingestion/requirements.txt
+      - name: Retrieval quality gate (fails below eval/retrieval/baseline.json)
+        run: pytest eval/retrieval -q -s
 
   manifests:
     runs-on: ubuntu-latest
@@ -31,11 +57,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service: [gateway, ui, orchestrator, scouts, tools, kb, analyst, ideation, validators, scorer, verdict, critic, agentops]
+        service: [gateway, ui, orchestrator, scouts, tools, kb, analyst, ideation, validators, scorer, verdict, critic, agentops, ingestion]
     steps:
       - uses: actions/checkout@v4
       - name: Build image
-        run: docker build -t ${{ matrix.service }}:${{ github.sha }} services/${{ matrix.service }}
+        run: |
+          ctx=services/${{ matrix.service }}; [ -d "$ctx" ] || ctx=jobs/${{ matrix.service }}
+          docker build -t ${{ matrix.service }}:${{ github.sha }} "$ctx"
       - name: Install Trivy
         run: curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
       - name: Scan image (fail on CRITICAL)
