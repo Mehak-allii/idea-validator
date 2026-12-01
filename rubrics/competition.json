@@ -1,0 +1,39 @@
+{
+ "dimension": "competition",
+ "version": "r1",
+ "question": "How much room is left in the market? (5 = few or weak competitors, 0 = crowded with strong incumbents)",
+ "anchors": {
+  "0": "Dominated by large, loved, free incumbents; no room.",
+  "1": "Crowded: many polished products cover the whole need.",
+  "2": "Several solid competitors; only small gaps remain.",
+  "3": "Some competitors, but they are expensive, old or miss a clear segment.",
+  "4": "Few competitors, mostly weak or abandoned.",
+  "5": "No real competitor found in the evidence for this exact need and customer."
+ },
+ "examples": [
+  {
+   "score": 0,
+   "example": "Another general-purpose web browser."
+  },
+  {
+   "score": 1,
+   "example": "A to-do list app competing with dozens of popular apps."
+  },
+  {
+   "score": 2,
+   "example": "Habit trackers: many good apps, small niches left."
+  },
+  {
+   "score": 3,
+   "example": "Invoice tools exist but are built for agencies, not solo students."
+  },
+  {
+   "score": 4,
+   "example": "Two abandoned GitHub repos and one paid tool for restaurant shift swaps."
+  },
+  {
+   "score": 5,
+   "example": "Nothing in the knowledge base covers past-paper practice for this specific exam board."
+  }
+ ]
+}

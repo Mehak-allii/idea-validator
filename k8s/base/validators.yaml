@@ -35,3 +35,6 @@ spec:
         resources:   # starting values; re-set from `kubectl top` measurements in Phase 5
           requests: { cpu: 50m, memory: 96Mi }
           limits:   { cpu: 500m, memory: 256Mi }
+        env: [{ name: RUBRICS_DIR, value: /app/rubrics }]
+        volumeMounts: [{ name: rubrics, mountPath: /app/rubrics, readOnly: true }]
+      volumes: [{ name: rubrics, configMap: { name: rubrics } }]

@@ -1,0 +1,39 @@
+{
+ "dimension": "learning",
+ "version": "r1",
+ "question": "How much will building this teach the student, given their goal?",
+ "anchors": {
+  "0": "Nothing new; repeats what they already know.",
+  "1": "Very little; mostly configuration.",
+  "2": "Some new skills, but shallow.",
+  "3": "Several new skills relevant to their goal.",
+  "4": "Strong growth in skills that matter for their goal and portfolio.",
+  "5": "Excellent: covers many course-relevant skills (APIs, data, testing, deployment) at real depth."
+ },
+ "examples": [
+  {
+   "score": 0,
+   "example": "Re-skinning their own previous project."
+  },
+  {
+   "score": 1,
+   "example": "Installing a WordPress theme."
+  },
+  {
+   "score": 2,
+   "example": "Adding one API call to an existing app."
+  },
+  {
+   "score": 3,
+   "example": "First time using a database plus a public API."
+  },
+  {
+   "score": 4,
+   "example": "Building, testing and deploying a service with retrieval and CI."
+  },
+  {
+   "score": 5,
+   "example": "An end-to-end system with agents, retrieval, fine-tuning, Kubernetes and CI/CD."
+  }
+ ]
+}
