@@ -24,3 +24,6 @@ data:
   RUBRICS_VERSION: r1
   EMBEDDER: fastembed
   RERANKER: fastembed
+  LLM_PROVIDER: groq
+  LLM_MODEL: llama-3.3-70b-versatile
+  ORCH_WORKERS: "4"

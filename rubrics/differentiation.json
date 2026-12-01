@@ -1,0 +1,39 @@
+{
+ "dimension": "differentiation",
+ "version": "r1",
+ "question": "How clearly is this idea different from the closest existing products in the evidence?",
+ "anchors": {
+  "0": "Identical to an existing product.",
+  "1": "Same as competitors with a cosmetic change.",
+  "2": "Small feature difference that is easy to copy.",
+  "3": "A clear difference for a specific segment (price, workflow, locale).",
+  "4": "Strong, defensible difference competitors would struggle to copy quickly.",
+  "5": "A new approach or segment that no product in the evidence serves."
+ },
+ "examples": [
+  {
+   "score": 0,
+   "example": "A clone of Trello with a new name."
+  },
+  {
+   "score": 1,
+   "example": "A note app whose only difference is a dark theme."
+  },
+  {
+   "score": 2,
+   "example": "A budgeting app with one extra chart type."
+  },
+  {
+   "score": 3,
+   "example": "A habit tracker built for Urdu speakers with offline SMS reminders."
+  },
+  {
+   "score": 4,
+   "example": "An invoice tool that reads WhatsApp payment chats, which no competitor does."
+  },
+  {
+   "score": 5,
+   "example": "A study tool that generates exam questions from a teacher's own slides, which no listed product offers."
+  }
+ ]
+}
