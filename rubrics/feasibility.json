@@ -1,0 +1,39 @@
+{
+ "dimension": "feasibility",
+ "version": "r1",
+ "question": "Can THIS student build a working version with their hours, skills and compute?",
+ "anchors": {
+  "0": "Impossible for this student (needs a large team, special hardware or data they cannot get).",
+  "1": "Very unlikely: core parts are far beyond their skills or hours.",
+  "2": "Possible only with a much smaller scope.",
+  "3": "Achievable with focused effort; one or two hard parts.",
+  "4": "Comfortably achievable in the available time with known tools.",
+  "5": "Straightforward for this student; leaves time for polish and testing."
+ },
+ "examples": [
+  {
+   "score": 0,
+   "example": "Training a new foundation model on a laptop."
+  },
+  {
+   "score": 1,
+   "example": "A self-driving delivery robot for a two-person team in 12 weeks."
+  },
+  {
+   "score": 2,
+   "example": "A full marketplace with payments, but 6 hours per week."
+  },
+  {
+   "score": 3,
+   "example": "A web app with one ML component, 10 h/week for 12 weeks, team knows Python."
+  },
+  {
+   "score": 4,
+   "example": "A CRUD app with search for a team that has built similar apps."
+  },
+  {
+   "score": 5,
+   "example": "A small CLI tool the student can finish in two weekends."
+  }
+ ]
+}

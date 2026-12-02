@@ -25,6 +25,7 @@ DOMAINS: dict[str, DomainPolicy] = {
     "api.github.com": DomainPolicy(api=True, min_interval_s=2.2, auth_env="GITHUB_API_TOKEN"),
     "api.producthunt.com": DomainPolicy(api=True, min_interval_s=2.0, auth_env="PRODUCTHUNT_TOKEN"),
     "news.ycombinator.com": DomainPolicy(api=False, min_interval_s=2.0),
+    "api.groq.com": DomainPolicy(api=True, min_interval_s=0.3, auth_env="LLM_API_KEY"),
 }
 
 USER_AGENT = "idea-validator-course-project/1.0 (CS4032 student project; contact via GitHub)"

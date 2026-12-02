@@ -1,0 +1,39 @@
+{
+ "dimension": "risk",
+ "version": "r1",
+ "question": "How safe is the idea from legal, ethical, data and platform risks? (5 = low risk, 0 = blocked)",
+ "anchors": {
+  "0": "Illegal or clearly harmful; must not be built.",
+  "1": "Serious legal/medical/financial liability or forbidden scraping.",
+  "2": "Real risks (personal data, terms of service) that need careful handling.",
+  "3": "Some manageable risks with standard care (privacy policy, consent).",
+  "4": "Low risk; only ordinary product risks.",
+  "5": "Essentially no legal, ethical or platform risk."
+ },
+ "examples": [
+  {
+   "score": 0,
+   "example": "A tool to bypass paywalls."
+  },
+  {
+   "score": 1,
+   "example": "An app that gives medical diagnoses without a doctor."
+  },
+  {
+   "score": 2,
+   "example": "Scraping LinkedIn profiles against its terms."
+  },
+  {
+   "score": 3,
+   "example": "Storing students' grades with consent and access control."
+  },
+  {
+   "score": 4,
+   "example": "A public dataset dashboard with no personal data."
+  },
+  {
+   "score": 5,
+   "example": "A local-only offline timer app."
+  }
+ ]
+}

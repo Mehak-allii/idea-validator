@@ -1,0 +1,39 @@
+{
+ "dimension": "demand_pain",
+ "version": "r1",
+ "question": "How strongly and how often do real people feel this problem, judged from the evidence?",
+ "anchors": {
+  "0": "No sign anyone has this problem.",
+  "1": "One or two vague mentions; no one seems to care.",
+  "2": "A few people mention it, mostly in passing; workarounds are easy.",
+  "3": "Several independent mentions over the last year; people describe real friction.",
+  "4": "Many recent posts across platforms; people pay for or hack together workarounds.",
+  "5": "Strong, repeated, recent pain across 3+ platforms; people ask for a solution or pay for weak ones."
+ },
+ "examples": [
+  {
+   "score": 0,
+   "example": "A tool to rate sunsets \u2014 no posts asking for it."
+  },
+  {
+   "score": 1,
+   "example": "'Would be nice to have' comments under one HN post."
+  },
+  {
+   "score": 2,
+   "example": "A handful of GitHub issues asking for CSV export in note apps."
+  },
+  {
+   "score": 3,
+   "example": "Freelancers on HN and Product Hunt describe chasing unpaid invoices every month."
+  },
+  {
+   "score": 4,
+   "example": "Dozens of recent posts from students struggling to find past papers; several paid sites exist."
+  },
+  {
+   "score": 5,
+   "example": "Teams across HN, GitHub and Product Hunt repeatedly ask for cheaper LLM cost monitoring and pay for partial tools."
+  }
+ ]
+}

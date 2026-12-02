@@ -24,7 +24,7 @@ services:
   kb:           { <<: *svc, build: services/kb,           ports: ["8006:8000"] }
   analyst:      { <<: *svc, build: services/analyst,      ports: ["8007:8000"] }
   ideation:     { <<: *svc, build: services/ideation,     ports: ["8008:8000"] }
-  validators:   { <<: *svc, build: services/validators,   ports: ["8009:8000"] }
+  validators:   { <<: *svc, build: services/validators,   ports: ["8009:8000"], volumes: ["./rubrics:/app/rubrics:ro"], environment: { RUBRICS_DIR: /app/rubrics } }
   scorer:       { <<: *svc, build: services/scorer,       ports: ["8010:8000"] }
   verdict:
     <<: *svc
