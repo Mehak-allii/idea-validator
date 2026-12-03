@@ -58,6 +58,9 @@ def score(req: ScoreRequest):
         for k in ("est_effort_hours", "duplicate_product", "risk_blocker"):
             if k in r:
                 out[k] = r[k]
-        out["agents"][r["agent"]] = {"error": r["error"], "abstained": [s["dimension"] for s in r["scores"] if not s["evidence_ids"]]}
+        out["agents"][r["agent"]] = {"error": r["error"], "abstained": [s["dimension"] for s in r["scores"] if not s["evidence_ids"]],
+                                     "model": r["usage"].get("model"), "fallback": r.get("fallback", False),
+                                     "fallback_reason": r.get("fallback_reason")}
+    out["fallbacks"] = sum(1 for a in out["agents"].values() if a["fallback"])
     out["usage"]["cost_usd"] = round(out["usage"]["cost_usd"], 6)
     return out

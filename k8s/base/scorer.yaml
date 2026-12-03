@@ -7,6 +7,17 @@ spec:
   selector: { app: scorer }
   ports: [{ port: 8000, targetPort: 8000 }]
 ---
+# The fine-tuned GGUF lives here. Upload once with:
+#   kubectl -n idea-validator cp <file>.gguf <scorer-pod>:/models/scorer-ft-q4_k_m.gguf -c scorer
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: scorer-models
+  namespace: idea-validator
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 3Gi } }
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -15,13 +26,17 @@ metadata:
 spec:
   replicas: 1
   strategy:
-    type: RollingUpdate
-    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+    type: Recreate   # one pod owns the model volume
   selector: { matchLabels: { app: scorer } }
   template:
     metadata: { labels: { app: scorer, tier: app } }
     spec:
-      securityContext: { runAsNonRoot: true }
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001 }
+      volumes:
+      - name: models
+        persistentVolumeClaim: { claimName: scorer-models }
+      - name: rubrics
+        configMap: { name: rubrics }
       containers:
       - name: scorer
         image: localhost:5000/idea-scorer:TAG
@@ -29,9 +44,31 @@ spec:
         ports: [{ containerPort: 8000 }]
         envFrom:
         - configMapRef: { name: app-config }
-        - secretRef: { name: app-secrets }
+        env:
+        - { name: RUBRICS_DIR, value: /app/rubrics }
+        - { name: LLAMA_URL, value: "http://127.0.0.1:8080" }
+        volumeMounts:
+        - { name: models, mountPath: /models }
+        - { name: rubrics, mountPath: /app/rubrics, readOnly: true }
         readinessProbe: { httpGet: { path: /ready, port: 8000 }, initialDelaySeconds: 3, periodSeconds: 10 }
         livenessProbe:  { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 10, periodSeconds: 20 }
-        resources:   # starting values; re-set from `kubectl top` measurements in Phase 5
+        resources:
           requests: { cpu: 50m, memory: 96Mi }
           limits:   { cpu: 500m, memory: 256Mi }
+      # llama.cpp server runs the GGUF model; it waits quietly if no model file has been uploaded yet.
+      - name: llama
+        image: ghcr.io/ggml-org/llama.cpp:server
+        imagePullPolicy: IfNotPresent
+        command: ["/bin/sh", "-c"]
+        args:
+        - >-
+          if [ -f /models/$(MODEL_FILE) ]; then
+          exec /app/llama-server -m /models/$(MODEL_FILE) --host 127.0.0.1 --port 8080 -c 4096 -t 2 --jinja;
+          else echo "model /models/$(MODEL_FILE) not uploaded yet; waiting"; sleep infinity; fi
+        env:
+        - { name: MODEL_FILE, value: scorer-ft-q4_k_m.gguf }
+        volumeMounts:
+        - { name: models, mountPath: /models, readOnly: true }
+        resources:
+          requests: { cpu: 250m, memory: 512Mi }
+          limits:   { cpu: 2000m, memory: 2Gi }

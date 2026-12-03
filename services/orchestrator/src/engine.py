@@ -208,6 +208,7 @@ class Orchestrator:
         run["model"] = res.get("model")
         run["rubrics_version"] = res.get("rubrics_version", run.get("rubrics_version"))
         run["step_detail"] = {"dimensions": [s["dimension"] for s in res["scores"]], "usage": u,
+                              "fallbacks": res.get("fallbacks", 0),
                               "abstained": [s["dimension"] for s in res["scores"] if not s["evidence_ids"]]}
 
     def step_score(self, run: dict, b: Budget) -> str:

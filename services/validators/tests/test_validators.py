@@ -101,3 +101,28 @@ def test_valid_model_json_is_used(monkeypatch):
     r = scorers.run_agent("demand", IDEA, PROFILE, {"heuristic_effort_hours": 1}, EVIDENCE)
     assert r["scores"][0]["score"] == 3.5 and r["scores"][0]["evidence_ids"] == ["card_b#c0"]
     assert r["usage"]["prompt_tokens"] == 100 and r["usage"]["cost_usd"] > 0
+
+
+def test_finetuned_model_is_used_when_enabled(monkeypatch):
+    monkeypatch.setenv("USE_FINETUNED", "1")
+
+    class R:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"score": 2.5, "confidence": 0.6, "evidence_ids": ["card_a#c0"], "reason": "tuned", "model": "qwen-lora"}
+    monkeypatch.setattr(scorers.httpx, "post", lambda *a, **k: R())
+    r = scorers.run_agent("competition", IDEA, PROFILE, {"heuristic_effort_hours": 1, "n_cards": 3, "by_source": {}}, EVIDENCE)
+    assert [s["score"] for s in r["scores"]] == [2.5, 2.5] and r["usage"]["model"] == "qwen-lora" and not r["fallback"]
+
+
+def test_falls_back_to_hosted_and_logs_it(monkeypatch):
+    monkeypatch.setenv("USE_FINETUNED", "1")
+
+    def down(*a, **k):
+        raise scorers.httpx.ConnectError("scorer down")
+    monkeypatch.setattr(scorers.httpx, "post", down)
+    out = TestClient(main.app).post("/score", json={"idea": IDEA, "profile": PROFILE, "evidence": EVIDENCE}).json()
+    assert out["fallbacks"] == 4 and all(a["fallback"] for a in out["agents"].values())
+    assert "ConnectError" in out["agents"]["demand"]["fallback_reason"] and len(out["scores"]) == 6
