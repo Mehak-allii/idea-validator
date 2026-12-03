@@ -28,4 +28,3 @@ data:
   LLM_MODEL: openai/gpt-oss-120b
   ORCH_WORKERS: "4"
   USE_FINETUNED: "0"
-  SCORER_URL: http://scorer:8000
