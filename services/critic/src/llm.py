@@ -45,6 +45,18 @@ def parse_json(text: str) -> dict:
         return json.loads(m.group(0))
 
 
+def request_body(messages: list[dict], max_tokens: int, json_mode: bool) -> dict:
+    model = model_name()
+    body: dict[str, Any] = {"model": model, "messages": messages, "temperature": 0, "max_tokens": max_tokens}
+    if "gpt-oss" in model or "qwen3" in model:
+        # reasoning models spend output tokens on thinking first; keep it short and leave room for the JSON
+        body["reasoning_effort"] = "low"
+        body["max_tokens"] = max(max_tokens, 2048)
+    if json_mode:
+        body["response_format"] = {"type": "json_object"}
+    return body
+
+
 def call_json(system: str, user: str, fake: Callable[[], dict], max_tokens: int = 700,
               validate: Optional[Callable[[dict], Any]] = None, caller: str = "agent") -> tuple[dict, dict]:
     """Return (json_dict, usage). Retries once with the validation error, then raises LLMError."""
@@ -56,15 +68,19 @@ def call_json(system: str, user: str, fake: Callable[[], dict], max_tokens: int 
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     total = {"prompt_tokens": 0, "completion_tokens": 0}
     last_err = ""
+    json_mode = True
     for attempt in range(2):
-        body = {"model": model_name(), "messages": messages, "temperature": 0, "max_tokens": max_tokens,
-                "response_format": {"type": "json_object"}}
+        body = request_body(messages, max_tokens, json_mode)
         try:
             r = httpx.post(f"{TOOLS_URL}/fetch", timeout=90, json={
                 "url": GROQ_URL, "method": "POST", "json_body": body, "caller": caller, "cache_ttl_s": 86400})
         except httpx.HTTPError as e:
             raise LLMError(f"tool layer unreachable: {e}") from e
         if r.status_code != 200:
+            if json_mode and "json" in r.text.lower() and attempt == 0:
+                # Groq rejects the answer itself when JSON mode fails; retry once in plain mode and parse the text
+                json_mode, last_err = False, r.text[:200]
+                continue
             raise LLMError(f"LLM call refused: {r.status_code} {r.text[:200]}")
         data = r.json()["data"]
         usage = data.get("usage") or {}
