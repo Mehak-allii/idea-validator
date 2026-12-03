@@ -12,3 +12,5 @@ data/raw/
 .ruff_cache/
 jenkins-kubeconfig
 eval/results/*.csv
+*.gguf
+data/finetune/*.csv.bak

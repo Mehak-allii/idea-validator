@@ -9,6 +9,10 @@ for d in services/*/; do
   echo ">>> mypy $d"
   (cd "$d" && mypy --config-file "$ROOT/pyproject.toml" src)
 done
+if [ -d jobs/finetune/finetune ]; then
+  echo ">>> mypy jobs/finetune"
+  (cd jobs/finetune && mypy --config-file "$ROOT/pyproject.toml" finetune)
+fi
 if [ -d jobs/ingestion/ingestion ]; then
   echo ">>> mypy jobs/ingestion"
   (cd jobs/ingestion && mypy --config-file "$ROOT/pyproject.toml" ingestion)

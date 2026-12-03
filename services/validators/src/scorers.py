@@ -6,7 +6,10 @@ and abstains (no evidence ids -> score 0, confidence 0, evidence_ids []) when it
 from __future__ import annotations
 
 import json
+import os
 from typing import Any, Callable, Optional
+
+import httpx
 
 from . import llm, rubrics
 
@@ -115,7 +118,39 @@ def heuristic(agent: str, idea: dict, profile: dict, f: dict, evidence: list[dic
         "risk_blocker": f["heuristic_blocker"]}
 
 
+def finetuned(agent: str, idea: dict, profile: dict, feats: dict, evidence: list[dict]) -> Optional[dict]:
+    """Try the fine-tuned M10 model for every dimension of this agent. None means: fall back to the hosted model."""
+    if os.getenv("USE_FINETUNED", "0") != "1" or not evidence:
+        return None
+    url = os.getenv("SCORER_URL", "http://scorer:8000")
+    scores = []
+    for d in AGENTS[agent]:
+        try:
+            r = httpx.post(f"{url}/score", json={"idea": idea, "profile": profile, "evidence": evidence, "dimension": d}, timeout=60)
+            r.raise_for_status()
+            s = r.json()
+        except (httpx.HTTPError, ValueError) as e:
+            return {"fallback_reason": f"{d}: {e.__class__.__name__} {str(e)[:120]}"}
+        scores.append({"dimension": d, "score": s["score"], "confidence": s["confidence"], "evidence_ids": s["evidence_ids"],
+                       "reason": s["reason"], "rubric_version": rubrics.version(), "model": s.get("model", "m10")})
+    h = heuristic(agent, idea, profile, feats, evidence)
+    extras = {k: h[k] for k in ("est_effort_hours", "duplicate_product", "risk_blocker") if k in h}
+    return {"agent": agent, "scores": scores, "error": None, "fallback": False,
+            "usage": {"prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0, "model": scores[0]["model"]}, **extras}
+
+
 def run_agent(agent: str, idea: dict, profile: dict, feats: dict, evidence: list[dict]) -> dict:
+    tuned = finetuned(agent, idea, profile, feats, evidence)
+    if tuned and "scores" in tuned:
+        return tuned
+    result = hosted(agent, idea, profile, feats, evidence)
+    if tuned:  # the fine-tuned model was tried and failed: record the fallback
+        result["fallback"] = True
+        result["fallback_reason"] = tuned["fallback_reason"]
+    return result
+
+
+def hosted(agent: str, idea: dict, profile: dict, feats: dict, evidence: list[dict]) -> dict:
     known = {e["evidence_id"] for e in evidence}
     try:
         out, usage = llm.call_json(SYSTEM.format(agent=agent), build_prompt(agent, idea, profile, feats, evidence),
