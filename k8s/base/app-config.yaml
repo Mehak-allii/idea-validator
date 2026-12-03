@@ -25,5 +25,5 @@ data:
   EMBEDDER: fastembed
   RERANKER: fastembed
   LLM_PROVIDER: groq
-  LLM_MODEL: llama-3.3-70b-versatile
+  LLM_MODEL: openai/gpt-oss-120b
   ORCH_WORKERS: "4"

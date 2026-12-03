@@ -59,7 +59,7 @@ export default function VerdictCard({ verdict, evidence = [] }) {
           </ul>
         </div>
       )}
-      {verdict.sensitivity?.flipped && (
+      {verdict.sensitivity?.flipped > 0 && (
         <div className="sens" data-testid="sensitivity">
           <h4>Sensitivity: the verdict flips when</h4>
           <ul>{verdict.sensitivity.flips.map((f, i) => <li key={i}>{f.change} → {f.verdict}{f.score != null ? ` (${f.score.toFixed(1)})` : ""}</li>)}</ul>

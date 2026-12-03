@@ -109,7 +109,7 @@ def fetch(req: FetchRequest):
     r = _request(req, headers)
     if r.status_code >= 400:
         METRICS["upstream_errors"] += 1
-        raise HTTPException(502, f"upstream returned {r.status_code}")
+        raise HTTPException(502, f"upstream returned {r.status_code}: {r.text[:200]}")
 
     try:
         data, removed = sanitize_json(r.json())
