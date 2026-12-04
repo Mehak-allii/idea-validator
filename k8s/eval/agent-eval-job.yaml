@@ -1,0 +1,35 @@
+# Nightly agent evaluation (M13). Not part of k8s/base: applied by scripts/run_eval_job.sh (Jenkins nightly stage).
+# Uses the orchestrator image (Python + httpx already inside), so it needs no internet access.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: agent-eval
+  namespace: idea-validator
+  labels: { app: agent-eval }
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 3600
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata: { labels: { app: agent-eval, tier: job } }
+    spec:
+      restartPolicy: Never
+      securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+      volumes:
+      - name: eval
+        configMap: { name: agent-eval }
+      containers:
+      - name: eval
+        image: localhost:5000/idea-orchestrator:TAG
+        imagePullPolicy: IfNotPresent
+        command: ["python", "/eval/agent/run_eval.py"]
+        envFrom:
+        - configMapRef: { name: app-config }
+        env:
+        - { name: EVAL_LIMIT, value: "LIMIT" }
+        - { name: EVAL_MIN_ACCURACY, value: "0.5" }
+        volumeMounts:
+        - { name: eval, mountPath: /eval/agent, readOnly: true }
+        resources:
+          requests: { cpu: 50m, memory: 96Mi }
+          limits:   { cpu: 500m, memory: 256Mi }
