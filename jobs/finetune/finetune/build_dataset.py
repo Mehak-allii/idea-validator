@@ -23,7 +23,7 @@ import httpx
 
 from .chat import ChatError, chat_json
 from .dataset import PROFILES, abstain_variant, card_to_idea, coverage, example, split_by_idea, to_chat
-from .prompt import DIMENSIONS, clean
+from .prompt import DIMENSIONS, clean, messages
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "data" / "finetune"
@@ -86,7 +86,7 @@ def draft(n_ideas: int) -> None:
                 ex = example(idea_id, idea, profile, ev, dim, RUBRICS[dim], {}, src)
                 try:
                     out, info = chat_json(ex["messages"], api_key=key)
-                    ex["target"] = clean(out, {e["evidence_id"] for e in ev}) if info["valid_json"] else None
+                    ex["target"] = clean(out, {e["evidence_id"] for e in ev}, dim) if info["valid_json"] else None
                 except ChatError as e:
                     if "rate limited" in str(e):
                         sys.exit(f"Stopped: {e}\nProgress is saved. Run the same command again later, "
@@ -106,6 +106,45 @@ def draft(n_ideas: int) -> None:
                     f.write(json.dumps(abstain_variant(ex, unrelated, RUBRICS[dim])) + "\n")
             print(f"[{i + 1}/{len(cards)}] {card['name'][:50]}")
     rows = [json.loads(line) for line in path.open()]
+    print(json.dumps(coverage(rows), indent=1))
+
+
+def redraft() -> None:
+    """Re-ask the hosted model for rows that abstained although evidence was given (old id/prompt bug).
+    Every row gets the current prompt. Progress is saved after each row, so it can be run again."""
+    path = OUT / "all.jsonl"
+    rows = [json.loads(line) for line in path.open()]
+    key = os.environ["LLM_API_KEY"]
+    todo = [r for r in rows if r["label_source"] != "rule:abstain-augmentation" and not r.get("redrafted")
+            and r["target"]["reason"].startswith("abstained")]
+    print(f"{len(todo)} abstained rows to redraft (of {len(rows)})")
+
+    def save() -> None:
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text("".join(json.dumps(r) + "\n" for r in rows))
+        tmp.replace(path)
+
+    for r in rows:
+        r["messages"] = messages(r["idea"], r["profile"], r["evidence"], r["dimension"], RUBRICS[r["dimension"]])
+    save()
+    for n, r in enumerate(todo, 1):
+        try:
+            out, info = chat_json(r["messages"], api_key=key)
+        except ChatError as e:
+            if "rate limited" in str(e):
+                save()
+                sys.exit(f"Stopped: {e}\nProgress is saved ({n - 1} redrafted). Run the same command again later, "
+                         "or set DRAFT_MODEL to another model from your Groq list.")
+            print(f"skip {r['id']}: {e}", file=sys.stderr)
+            continue
+        if info["valid_json"] and "score" in out:
+            r["target"] = clean(out, {e["evidence_id"] for e in r["evidence"]}, r["dimension"])
+            r["label_source"] = f"hosted-draft:{os.getenv('DRAFT_MODEL', 'openai/gpt-oss-120b')}"
+        r["redrafted"] = True
+        save()
+        print(f"[{n}/{len(todo)}] {r['id']} -> {r['target']['score']} {'(abstained)' if not r['target']['evidence_ids'] else ''}")
+    left = sum(r["target"]["reason"].startswith("abstained") for r in rows if r["label_source"] != "rule:abstain-augmentation")
+    print(f"done; {left} rows still abstain (real 'no evidence' cases)")
     print(json.dumps(coverage(rows), indent=1))
 
 
@@ -147,10 +186,13 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--ideas", type=int)
     p.add_argument("--split", action="store_true")
+    p.add_argument("--redraft", action="store_true", help="re-ask rows that abstained although evidence was given")
     p.add_argument("--apply-checks")
     a = p.parse_args()
     if a.ideas:
         draft(a.ideas)
+    if a.redraft:
+        redraft()
     if a.split:
         split()
     if a.apply_checks:

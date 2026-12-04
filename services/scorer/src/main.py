@@ -96,7 +96,7 @@ def score(req: ScoreRequest):
     if out is None:
         METRICS["invalid_json"] += 1
         raise HTTPException(502, "model output failed schema validation after retry")
-    res = clean(out, {e["evidence_id"] for e in req.evidence})
+    res = clean(out, {e["evidence_id"] for e in req.evidence}, req.dimension)
     METRICS["ok"] += 1
     if not res["evidence_ids"]:
         METRICS["abstained"] += 1

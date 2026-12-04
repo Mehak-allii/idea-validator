@@ -30,7 +30,7 @@ def predict(ex: dict, system: str, url: str, key: str | None) -> dict:
     except ChatError as e:
         return {"error": str(e), "valid_json": False, "latency_ms": None, "cost": 0.0}
     raw_ids = out.get("evidence_ids", []) if info["valid_json"] else []
-    pred = clean(out, known) if info["valid_json"] and "score" in out else None
+    pred = clean(out, known, ex["dimension"]) if info["valid_json"] and "score" in out else None
     cost = (info["prompt_tokens"] * PRICE_IN + info["completion_tokens"] * PRICE_OUT) / 1e6 if system == "hosted" else 0.0
     return {"pred": pred, "valid_json": bool(info["valid_json"] and pred is not None), "latency_ms": info["latency_ms"],
             "ids_real": bool(raw_ids) and all(i in known for i in raw_ids), "cost": cost}
