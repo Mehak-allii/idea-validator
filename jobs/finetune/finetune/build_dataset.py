@@ -16,6 +16,7 @@ import json
 import os
 import random
 import sys
+import time
 from pathlib import Path
 
 import httpx
@@ -48,10 +49,20 @@ def sample_cards(n: int, seed: int = 7) -> list[dict]:
 
 
 def evidence_for(card: dict, k: int = 7) -> list[dict]:
-    r = httpx.post(f"{os.getenv('KB_URL', 'http://localhost:8016')}/search",
-                   json={"query": f"{card['name']} {card['summary']}", "k": k}, timeout=120)
-    r.raise_for_status()
-    return [i for i in r.json()["items"] if i["card_id"] != card["id"]][:6]
+    """Search the knowledge base; retry a few times because a port-forward can drop for a moment."""
+    for attempt in range(5):
+        try:
+            r = httpx.post(f"{os.getenv('KB_URL', 'http://localhost:8016')}/search",
+                           json={"query": f"{card['name']} {card['summary']}", "k": k}, timeout=120)
+            r.raise_for_status()
+            return [i for i in r.json()["items"] if i["card_id"] != card["id"]][:6]
+        except httpx.HTTPError as e:
+            if attempt == 4:
+                sys.exit(f"Stopped: knowledge base not reachable ({e.__class__.__name__}). Progress is saved. "
+                         "Restart the kb port-forward and run the same command again.")
+            print(f"kb not reachable ({e.__class__.__name__}), retrying in {5 * (attempt + 1)}s", file=sys.stderr)
+            time.sleep(5 * (attempt + 1))
+    return []
 
 
 def draft(n_ideas: int) -> None:
