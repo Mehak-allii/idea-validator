@@ -27,4 +27,4 @@ data:
   LLM_PROVIDER: groq
   LLM_MODEL: openai/gpt-oss-120b
   ORCH_WORKERS: "4"
-  USE_FINETUNED: "0"
+  USE_FINETUNED: "1"
