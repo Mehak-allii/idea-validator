@@ -1,0 +1,26 @@
+{
+ "base_model": "unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit",
+ "max_seq_length": 2048,
+ "lora_r": 16,
+ "lora_alpha": 16,
+ "lora_dropout": 0.0,
+ "target_modules": [
+  "q_proj",
+  "k_proj",
+  "v_proj",
+  "o_proj",
+  "gate_proj",
+  "up_proj",
+  "down_proj"
+ ],
+ "learning_rate": 0.0002,
+ "epochs": 3,
+ "batch_size": 2,
+ "grad_accum": 4,
+ "warmup_steps": 5,
+ "weight_decay": 0.01,
+ "seed": 42,
+ "quantization": "q4_k_m",
+ "train_loss": 1.3504,
+ "train_examples": 298
+}
