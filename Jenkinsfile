@@ -42,7 +42,8 @@ pipeline {
       when { triggeredBy 'TimerTrigger' }
       steps {
         withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG')]) {
-          sh 'echo "Evaluation job is added in Phase 5 (k8s/eval-job.yaml + scripts/check_eval.sh)"'
+          sh './scripts/run_eval_job.sh $TAG 8'
+          archiveArtifacts artifacts: 'eval/results/agent_eval_*', allowEmptyArchive: true
         }
       }
     }

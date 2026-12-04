@@ -146,3 +146,10 @@ def test_module_failure_marks_run_failed(o):
 def test_discover_run(o):
     run = o.store.get(o.discover("u1", PROFILE, n=2)["run_id"])
     assert run["status"] == "done" and run["discover"]["kept"][0]["idea"]["title"] == "PayNudge"
+
+
+def test_trace_records_dimension_scores_and_verdict_inputs_for_replay(o):
+    run = o.store.get(o.validate("u1", IDEA, PROFILE)["run_id"])
+    score_done = next(e for e in run["trace"] if e["step"] == "score" and e["status"] == "done")
+    assert score_done["detail"]["scores"]["feasibility"] == 3.5
+    assert run["verdict_request"]["scores"] and run["verdict_request"]["run_id"] == run["run_id"]

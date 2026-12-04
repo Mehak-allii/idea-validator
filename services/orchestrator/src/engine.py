@@ -209,6 +209,7 @@ class Orchestrator:
         run["rubrics_version"] = res.get("rubrics_version", run.get("rubrics_version"))
         run["step_detail"] = {"dimensions": [s["dimension"] for s in res["scores"]], "usage": u,
                               "fallbacks": res.get("fallbacks", 0),
+                              "scores": {s["dimension"]: s["score"] for s in run["scores"]},
                               "abstained": [s["dimension"] for s in res["scores"] if not s["evidence_ids"]]}
 
     def step_score(self, run: dict, b: Budget) -> str:
@@ -253,6 +254,7 @@ class Orchestrator:
             "scores": [{k: s.get(k) for k in ("dimension", "score", "confidence", "evidence_ids", "reason", "rubric_version", "model")}
                        for s in run["scores"]],
         }
+        run["verdict_request"] = req  # recorded so M13 can replay the deterministic verdict step
         run["verdict"] = self.c.verdict(req)
         run["step_detail"] = {"verdict": run["verdict"]["verdict"], "score": run["verdict"].get("score"),
                               "stability": run["verdict"].get("stability")}
