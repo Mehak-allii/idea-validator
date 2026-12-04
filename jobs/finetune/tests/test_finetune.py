@@ -88,3 +88,27 @@ def test_chat_retries_without_json_mode_and_parses_text(monkeypatch):
     out, info = chat.chat_json([{"role": "user", "content": "x"}], model="openai/gpt-oss-120b", api_key="k")
     assert out == {"score": 4} and info["valid_json"]
     assert "response_format" in sent[0] and "response_format" not in sent[1] and sent[0]["reasoning_effort"] == "low"
+
+
+def test_clean_normalizes_bracketed_ids_and_keeps_optional_dimensions():
+    assert clean({"score": 3, "evidence_ids": ["[card_a#c0]"]}, {"card_a#c0"})["evidence_ids"] == ["card_a#c0"]
+    r = clean({"score": 4, "confidence": 0.9, "evidence_ids": [], "reason": "small CRUD app"}, {"card_a#c0"}, "feasibility")
+    assert r == {"score": 4.0, "confidence": 0.6, "evidence_ids": [], "reason": "small CRUD app"}
+    assert clean({"score": 4, "evidence_ids": []}, {"card_a#c0"}, "competition")["reason"].startswith("abstained")
+
+
+def test_redraft_replaces_abstained_rows(tmp_path, monkeypatch):
+    monkeypatch.setattr(build_dataset, "OUT", tmp_path)
+    monkeypatch.setenv("LLM_API_KEY", "k")
+    ab = make(1, "feasibility")
+    ab["target"] = {"score": 0.0, "confidence": 0.0, "evidence_ids": [], "reason": "abstained: no supporting evidence"}
+    ok = make(2)
+    (tmp_path / "all.jsonl").write_text(json.dumps(ab) + "\n" + json.dumps(ok) + "\n")
+    calls = []
+    monkeypatch.setattr(build_dataset, "chat_json", lambda m, api_key=None: calls.append(1) or
+                        ({"score": 3.5, "confidence": 0.8, "evidence_ids": [], "reason": "doable"}, {"valid_json": True}))
+    monkeypatch.setattr(build_dataset, "RUBRICS", {d: RUB for d in DIMENSIONS})
+    build_dataset.redraft()
+    rows = [json.loads(line) for line in (tmp_path / "all.jsonl").open()]
+    assert len(calls) == 1 and rows[0]["target"]["score"] == 3.5 and rows[0]["redrafted"]
+    assert rows[1]["target"]["score"] == 3.0 and "square brackets" in rows[1]["messages"][0]["content"]
