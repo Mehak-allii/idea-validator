@@ -81,3 +81,24 @@ def test_replay_compares_recorded_and_new_verdict(monkeypatch):
     monkeypatch.setattr(main.httpx, "post", lambda *a, **k: R({"verdict": "GO", "score": 72.0, "engine_version": "m11@v1"}))
     r = TestClient(main.app).get("/runs/x/replay").json()
     assert r["identical"] is True and r["inputs"]["scores"] == 6
+
+
+def test_kb_stats_from_reads_freshness_and_niches():
+    from datetime import date, datetime, timezone
+
+    from src.store import KB_SQL, kb_stats_from
+
+    class Conn:
+        def execute(self, sql):
+            rows = {KB_SQL["freshness"]: [(1600, datetime(2026, 12, 4, 9, tzinfo=timezone.utc), 120, date(2026, 12, 3))],
+                    KB_SQL["last_ingest"]: [(datetime(2026, 12, 4, 8, tzinfo=timezone.utc), None, 1600, 40, 90)],
+                    KB_SQL["by_source"]: [("hackernews", 900), ("github", 700)],
+                    KB_SQL["niches"]: [("devtools", 30, 400)]}[sql]
+
+            class Cur(list):
+                def fetchone(self):
+                    return self[0]
+            return Cur(rows)
+    s = kb_stats_from(Conn())
+    assert s["cards"] == 1600 and s["cards_last_7_days"] == 120 and s["by_source"]["github"] == 700
+    assert s["niche_coverage"][0] == {"niche": "devtools", "recent_7d": 30, "older": 400}

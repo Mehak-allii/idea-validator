@@ -83,7 +83,7 @@ def replay(run_id: str):
 
 @app.get("/metrics")
 def metrics():
-    return analytics.metrics(store().recent())
+    return {**analytics.metrics(store().recent()), "tools": tool_metrics()}
 
 
 def _scored_runs() -> list[dict]:
@@ -100,7 +100,18 @@ def drift(baseline: int = 0, recent: int = 0):
     b, r = rows[: baseline or half], rows[-(recent or half):]
     report = analytics.drift(b, r)
     report["created"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    report["data"] = store().kb_stats()   # freshness and niche coverage of the knowledge base
     return report
+
+
+def tool_metrics() -> dict:
+    try:
+        m = httpx.get(f"{os.getenv('TOOLS_URL', 'http://tools:8000')}/metrics", timeout=3).json()
+    except (httpx.HTTPError, ValueError):
+        return {}
+    total = (m.get("fetches", 0) or 0) + (m.get("cache_hits", 0) or 0)
+    m["cache_hit_rate"] = round(m.get("cache_hits", 0) / total, 3) if total else None
+    return m
 
 
 class Report(BaseModel):
@@ -127,4 +138,4 @@ def dash():
     events = store().recent()
     runs = sorted((analytics.run_summary(e) for e in analytics.by_run(events).values()),
                   key=lambda r: str(r["started"]), reverse=True)
-    return dashboard.render(analytics.metrics(events), runs, store().latest_report("agent"), drift())
+    return dashboard.render(analytics.metrics(events), runs, store().latest_report("agent"), drift(), tool_metrics())

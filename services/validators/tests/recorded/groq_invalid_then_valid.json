@@ -1,0 +1,35 @@
+{
+ "note": "Recorded Groq responses (via M5 /fetch) for the demand scorer: first a truncated answer, then a valid one.",
+ "responses": [
+  {
+   "data": {
+    "choices": [
+     {
+      "message": {
+       "content": "{\"scores\": [{\"dimension\": \"demand_pain\", \"score\": 4, \"confidence\": 0.7, \"evidence_ids\": [\"card_b#c0\"], \"reason\": \"Freelancers describe chas"
+      }
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 812,
+     "completion_tokens": 40
+    }
+   }
+  },
+  {
+   "data": {
+    "choices": [
+     {
+      "message": {
+       "content": "{\"scores\": [{\"dimension\": \"demand_pain\", \"score\": 3.5, \"confidence\": 0.7, \"evidence_ids\": [\"card_b#c0\"], \"reason\": \"Freelancers describe chasing unpaid invoices on Hacker News.\"}]}"
+      }
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 860,
+     "completion_tokens": 45
+    }
+   }
+  }
+ ]
+}

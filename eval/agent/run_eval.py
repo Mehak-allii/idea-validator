@@ -123,12 +123,14 @@ def main() -> int:
         print(("PASS " if b["passed"] else "FAIL ") + b["test"], "->", b["got"])
     acc = round(sum(r["expected"] == r["got"] for r in rows) / len(rows), 3) if rows else None
     near = round(sum(r["expected"] == r["got"] or {r["expected"], r["got"]} <= {"GO", "PIVOT"} for r in rows) / len(rows), 3) if rows else None
+    false_go = sum(r["expected"] == "NO-GO" and r["got"] == "GO" for r in rows)
     passed = (acc is None or acc >= a.min_accuracy) and all(b["passed"] for b in beh)
     report = {"created": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(rows), "accuracy": acc,
-              "accuracy_go_pivot_merged": near, "min_accuracy": a.min_accuracy, "passed": passed, "labels": LABELS + ["OTHER"],
+              "accuracy_go_pivot_merged": near,
+              "false_go_on_no_go": false_go, "min_accuracy": a.min_accuracy, "passed": passed, "labels": LABELS + ["OTHER"],
               "confusion": confusion(rows), "behaviour": beh, "results": rows,
               "avg_seconds": round(sum(r.get("seconds", 0) for r in rows) / len(rows), 1) if rows else None}
-    print(json.dumps({k: report[k] for k in ("n", "accuracy", "accuracy_go_pivot_merged", "passed")}))
+    print(json.dumps({k: report[k] for k in ("n", "accuracy", "accuracy_go_pivot_merged", "false_go_on_no_go", "passed")}))
     print("confusion (rows = expected, columns = got):")
     print(f"{'':24}" + "".join(f"{g[:12]:>13}" for g in report["labels"]))
     for e in LABELS:

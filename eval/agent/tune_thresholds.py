@@ -37,6 +37,11 @@ def confusion(rows: list[dict], t_go: float, t_no: float, floor: float) -> tuple
     return cm, round(hit / len(rows), 3) if rows else 0.0
 
 
+def false_go(cm: dict) -> int:
+    """GO on an idea the humans marked NO-GO: the most expensive mistake, reported on its own."""
+    return cm["NO-GO"]["GO"]
+
+
 def table(cm: dict) -> str:
     out = "| expected \\ got | " + " | ".join(LABELS) + " |\n|---|" + "---|" * len(LABELS) + "\n"
     return out + "".join(f"| {e} | " + " | ".join(str(cm[e][g]) for g in LABELS) + " |\n" for e in LABELS)
@@ -51,15 +56,19 @@ def main(paths: list[str]) -> int:
         for t_no in range(30, t_go, 5):
             cm, acc = confusion(rows, t_go, t_no, cfg["floor"])
             grid.append((acc, -abs(t_go - cur[0]) - abs(t_no - cur[1]), t_go, t_no, cm))
-    grid.sort(key=lambda g: (g[0], g[1]), reverse=True)
+    # fewest false GOs first, then accuracy, then the setting closest to the current one
+    grid.sort(key=lambda g: (-false_go(g[4]), g[0], g[1]), reverse=True)
     cur_cm, cur_acc = confusion(rows, *cur, cfg["floor"])
     best = grid[0]
     md = [f"# Threshold tuning ({len(rows)} labelled runs from {len(paths)} eval file(s))\n",
-          f"## Current: T_go={cur[0]}, T_no={cur[1]} → accuracy {cur_acc}\n", table(cur_cm),
-          f"\n## Best: T_go={best[2]}, T_no={best[3]} → accuracy {best[0]}\n", table(best[4]),
-          "\n## All settings (top 10)\n", "| T_go | T_no | accuracy |\n|---|---|---|\n"]
-    md += [f"| {g[2]} | {g[3]} | {g[0]} |\n" for g in grid[:10]]
-    md.append(f"\nDecision: {'keep the current thresholds' if best[0] <= cur_acc else f'move to T_go={best[2]}, T_no={best[3]} in config/verdict.json'}"
+          f"## Before: T_go={cur[0]}, T_no={cur[1]} → accuracy {cur_acc}, false GO on NO-GO ideas: {false_go(cur_cm)}\n",
+          table(cur_cm),
+          f"\n## After (best): T_go={best[2]}, T_no={best[3]} → accuracy {best[0]}, false GO on NO-GO ideas: {false_go(best[4])}\n",
+          table(best[4]),
+          "\n## All settings (top 10; fewest false GOs first, then accuracy)\n",
+          "| T_go | T_no | accuracy | false GO |\n|---|---|---|---|\n"]
+    md += [f"| {g[2]} | {g[3]} | {g[0]} | {false_go(g[4])} |\n" for g in grid[:10]]
+    md.append(f"\nDecision: {'keep the current thresholds' if (best[0], -false_go(best[4])) <= (cur_acc, -false_go(cur_cm)) else f'move to T_go={best[2]}, T_no={best[3]} in config/verdict.json'}"
               f" (with only {len(rows)} labelled ideas, a change of one or two ideas is noise; re-check after more runs).\n")
     out = ROOT / "eval" / "results" / "threshold_tuning.md"
     out.parent.mkdir(parents=True, exist_ok=True)
