@@ -31,8 +31,10 @@ spec:
         - name: POSTGRES_PASSWORD
           valueFrom: { secretKeyRef: { name: app-secrets, key: POSTGRES_PASSWORD } }
         - { name: PGDATA, value: /var/lib/postgresql/data/pgdata }
-        readinessProbe: { exec: { command: ["pg_isready", "-U", "ideas"] }, periodSeconds: 10 }
-        livenessProbe:  { exec: { command: ["pg_isready", "-U", "ideas"] }, periodSeconds: 20 }
+        # pg_isready can take >1 s when the node is busy (eval job, model loading); the 1 s default timeout made the
+        # liveness probe fail and kubelet restarted a healthy database (18 restarts). Generous timeouts fix that.
+        readinessProbe: { exec: { command: ["pg_isready", "-U", "ideas"] }, periodSeconds: 10, timeoutSeconds: 5, failureThreshold: 3 }
+        livenessProbe:  { exec: { command: ["pg_isready", "-U", "ideas"] }, initialDelaySeconds: 30, periodSeconds: 20, timeoutSeconds: 10, failureThreshold: 6 }
         resources:
           requests: { cpu: 100m, memory: 256Mi }
           limits:   { cpu: 1000m, memory: 1Gi }

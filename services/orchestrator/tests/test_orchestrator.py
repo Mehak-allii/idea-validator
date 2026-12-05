@@ -174,3 +174,25 @@ def test_client_retries_when_a_module_drops_the_connection(monkeypatch):
     monkeypatch.setattr(clients.httpx, "post", flaky)
     monkeypatch.setattr(clients.time, "sleep", lambda s: None)
     assert clients.search("q") == [1] and len(calls) == 3
+
+
+def test_pg_store_retries_connection_while_database_restarts(monkeypatch):
+    from src import store as st
+
+    class DbDown(Exception):
+        pass
+
+    class FakePsycopg:
+        OperationalError = DbDown
+        calls = 0
+
+        @classmethod
+        def connect(cls, dsn, connect_timeout=5):
+            cls.calls += 1
+            if cls.calls < 3:
+                raise DbDown("connection refused")
+            return "conn"
+    s = st.PgStore.__new__(st.PgStore)
+    s.psycopg, s.dsn = FakePsycopg, "x"
+    monkeypatch.setattr(st.time, "sleep", lambda x: None)
+    assert s.connect() == "conn" and FakePsycopg.calls == 3
