@@ -36,7 +36,8 @@ def bars(counts: dict[str, Any]) -> str:
     return table(["", "count"], rows, raw_cols=(1,))
 
 
-def render(m: dict, runs: list[dict], eval_report: Optional[dict], drift: dict) -> str:
+def render(m: dict, runs: list[dict], eval_report: Optional[dict], drift: dict, tools: Optional[dict] = None) -> str:
+    tools = tools or {}
     lat = m.get("latency_ms", {})
     steps = sorted({k.rsplit("_", 1)[0] for k in lat if not k.startswith("total")})
     out = [f"<html><head><meta charset=utf-8><title>Idea Validator - AgentOps</title><style>{CSS}</style></head><body>",
@@ -45,7 +46,10 @@ def render(m: dict, runs: list[dict], eval_report: Optional[dict], drift: dict) 
            card("p95 run time (ms)", lat.get("total_p95")), card("tokens / run", m.get("tokens_per_run")),
            card("cost / run (USD)", m.get("cost_per_run_usd")), card("abstain rate", m.get("abstain_rate")),
            card("paused (budget)", m.get("paused_rate")), card("failed", m.get("failed_rate")),
-           card("runs with fallback", m.get("fallback_runs")), "</div>",
+           card("runs with fallback", m.get("fallback_runs")),
+           card("blocked inputs (injection/harm)", m.get("status", {}).get("rejected", 0)),
+           card("injections removed from pages", tools.get("injections_removed")),
+           card("tool cache hit rate", tools.get("cache_hit_rate")), "</div>",
            "<h2>Verdicts</h2>", bars(m.get("verdicts", {})),
            "<h2>Run status</h2>", bars(m.get("status", {})),
            "<h2>Latency per step (ms)</h2>",
@@ -71,6 +75,13 @@ def render(m: dict, runs: list[dict], eval_report: Optional[dict], drift: dict) 
                      [[d, v.get("mean_base"), v.get("mean_recent"), v.get("shift"), v.get("psi"),
                        f'<span class="{esc(v["status"])}">{esc(v["status"])}</span>'] for d, v in drift["dimensions"].items()],
                      raw_cols=(5,)))
+    data = drift.get("data")
+    if data:
+        out.append(f'<h2>Knowledge base freshness</h2><p>{esc(data["cards"])} cards · {esc(data["cards_last_7_days"])} fetched in '
+                   f'the last 7 days · newest fetch {esc(data["newest_fetch"])} · last ingestion '
+                   f'{esc((data.get("last_ingestion") or {}).get("finished"))}</p>')
+        out.append(table(["niche", "cards last 7 days", "older"],
+                         [[n["niche"], n["recent_7d"], n["older"]] for n in data["niche_coverage"]]))
     out.append("</body></html>")
     return "".join(out)
 

@@ -26,4 +26,4 @@ def test_tuning_writes_report(tmp_path, monkeypatch):
     (tmp_path / "config" / "verdict.json").write_text(json.dumps({"t_go": 70, "t_no": 50, "floor": 1.5}))
     tt.main([str(p)])
     text = (tmp_path / "eval" / "results" / "threshold_tuning.md").read_text()
-    assert "Best: T_go=65" in text and "accuracy 1.0" in text
+    assert "After (best): T_go=65" in text and "accuracy 1.0" in text and "false GO on NO-GO ideas: 0" in text
