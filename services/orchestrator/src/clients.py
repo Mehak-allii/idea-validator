@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import time
 from typing import Any
 
 import httpx
@@ -10,10 +11,17 @@ URL = {k: os.getenv(f"{k.upper()}_URL", f"http://{k}:8000")
        for k in ("kb", "critic", "validators", "verdict", "ideation", "analyst", "agentops")}
 
 
-def _post(svc: str, path: str, body: dict, timeout: float = 120) -> Any:
-    r = httpx.post(f"{URL[svc]}{path}", json=body, timeout=timeout)
-    r.raise_for_status()
-    return r.json()
+def _post(svc: str, path: str, body: dict, timeout: float = 120, retries: int = 2) -> Any:
+    """POST to a module; connection drops and timeouts (e.g. a pod restarting) are retried with a short wait."""
+    for attempt in range(retries + 1):
+        try:
+            r = httpx.post(f"{URL[svc]}{path}", json=body, timeout=timeout)
+            r.raise_for_status()
+            return r.json()
+        except httpx.TransportError:
+            if attempt == retries:
+                raise
+            time.sleep(3 * (attempt + 1))
 
 
 def search(query: str, k: int = 8) -> list[dict]:

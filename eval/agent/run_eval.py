@@ -58,7 +58,7 @@ def run_item(item: dict, profile: dict) -> dict:
     return {"id": item["id"], "title": item["idea"]["title"], "expected": item["expected"], "got": got,
             "score": v.get("score"), "confidence": v.get("confidence"), "stability": v.get("stability"),
             "dims": {s["dimension"]: s["score"] for s in run.get("scores", [])}, "run_id": run.get("run_id"),
-            "status": run["status"], "seconds": round(time.time() - t0, 1),
+            "status": run["status"], "error": run.get("error"), "seconds": round(time.time() - t0, 1),
             "tokens": (run.get("budget") or {}).get("spent", {}).get("tokens")}
 
 
@@ -106,7 +106,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=int(os.getenv("EVAL_LIMIT", "0")))
     ap.add_argument("--min-accuracy", type=float, default=float(os.getenv("EVAL_MIN_ACCURACY", "0.5")))
-    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--workers", type=int, default=int(os.getenv("EVAL_WORKERS", "1")))
     ap.add_argument("--behaviour-only", action="store_true")
     a = ap.parse_args()
     data = json.loads((HERE / "eval_set.json").read_text())
@@ -115,7 +115,8 @@ def main() -> int:
     if not a.behaviour_only:
         with ThreadPoolExecutor(a.workers) as pool:
             for r in pool.map(lambda it: run_item(it, data["profile"]), items):
-                print(f"{r['id']} {r.get('title', ''):14} expected {r['expected']:22} got {r['got']:22} score {r.get('score')}")
+                print(f"{r['id']} {r.get('title', ''):14} expected {r['expected']:22} got {r['got']:22} score {r.get('score')}"
+                      + (f"  error: {r['error'][:160]}" if r.get("error") else ""))
                 rows.append(r)
     beh = behaviour(data, rows)
     for b in beh:
