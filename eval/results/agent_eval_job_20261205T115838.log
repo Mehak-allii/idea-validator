@@ -1,0 +1,48 @@
+Traceback (most recent call last):
+  File "/eval/agent/run_eval.py", line 149, in <module>
+e01                expected GO                     got ERROR                  score None  error: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HT
+e05                expected PIVOT                  got ERROR                  score None  error: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HT
+e10                expected NO-GO                  got ERROR                  score None  error: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HT
+e14                expected INSUFFICIENT_EVIDENCE  got ERROR                  score None  error: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HT
+e02                expected GO                     got ERROR                  score None  error: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HT
+e06                expected PIVOT                  got ERROR                  score None  error: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HT
+e11                expected NO-GO                  got ERROR                  score None  error: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HT
+e15                expected INSUFFICIENT_EVIDENCE  got ERROR                  score None  error: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HT
+e03                expected GO                     got ERROR                  score None  error: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HT
+e07                expected PIVOT                  got ERROR                  score None  error: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HT
+e12                expected NO-GO                  got ERROR                  score None  error: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HT
+e16                expected INSUFFICIENT_EVIDENCE  got ERROR                  score None  error: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HT
+e04                expected GO                     got ERROR                  score None  error: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HT
+e08                expected PIVOT                  got ERROR                  score None  error: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HT
+e13                expected NO-GO                  got ERROR                  score None  error: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HT
+e09                expected PIVOT                  got ERROR                  score None  error: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HT
+    sys.exit(main())
+             ^^^^^^
+  File "/eval/agent/run_eval.py", line 121, in main
+    beh = behaviour(data, rows)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/eval/agent/run_eval.py", line 76, in behaviour
+    r = validate(data["behaviour"]["injection"], p)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/eval/agent/run_eval.py", line 46, in validate
+    r.raise_for_status()
+  File "/usr/local/lib/python3.12/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Server error '500 Internal Server Error' for url 'http://orchestrator:8000/validate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500

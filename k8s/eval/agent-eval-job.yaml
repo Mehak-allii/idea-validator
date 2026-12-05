@@ -28,6 +28,7 @@ spec:
         env:
         - { name: EVAL_LIMIT, value: "LIMIT" }
         - { name: EVAL_MIN_ACCURACY, value: "0.5" }
+        - { name: PYTHONUNBUFFERED, value: "1" }
         volumeMounts:
         - { name: eval, mountPath: /eval/agent, readOnly: true }
         resources:

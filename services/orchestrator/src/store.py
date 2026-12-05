@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import threading
+import time
 from typing import Optional
 
 DDL = """
@@ -46,11 +47,22 @@ class PgStore:
         import psycopg
         self.psycopg = psycopg
         self.dsn = dsn
-        with psycopg.connect(dsn) as c:
+        with self.connect() as c:
             c.execute(DDL)
 
+    def connect(self, attempts: int = 5):
+        """Connect with retries, so a database restart (a few seconds) does not fail a run or a request."""
+        for i in range(attempts):
+            try:
+                return self.psycopg.connect(self.dsn, connect_timeout=5)
+            except self.psycopg.OperationalError:
+                if i == attempts - 1:
+                    raise
+                time.sleep(2 * (i + 1))
+        raise RuntimeError("unreachable")
+
     def save(self, run: dict) -> None:
-        with self.psycopg.connect(self.dsn) as c:
+        with self.connect() as c:
             c.execute(
                 "INSERT INTO runs (run_id, kind, user_id, idea_id, version, parent_run_id, status, data) "
                 "VALUES (%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT (run_id) DO UPDATE SET status = EXCLUDED.status, "
@@ -59,13 +71,13 @@ class PgStore:
                  run.get("parent_run_id"), run["status"], json.dumps(run, default=str)))
 
     def get(self, run_id: str) -> Optional[dict]:
-        with self.psycopg.connect(self.dsn) as c:
+        with self.connect() as c:
             row = c.execute("SELECT data FROM runs WHERE run_id = %s", (run_id,)).fetchone()
         return row[0] if row else None
 
     def list(self, user_id: str, kind: Optional[str] = None) -> list[dict]:
         sql = "SELECT data FROM runs WHERE user_id = %s" + (" AND kind = %s" if kind else "") + " ORDER BY created_at DESC LIMIT 100"
-        with self.psycopg.connect(self.dsn) as c:
+        with self.connect() as c:
             return [r[0] for r in c.execute(sql, (user_id, kind) if kind else (user_id,)).fetchall()]
 
 
