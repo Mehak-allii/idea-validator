@@ -1,0 +1,19 @@
+e01 TokenWatch     expected GO                     got INSUFFICIENT_EVIDENCE  score None
+e05 QuietStats     expected PIVOT                  got NO-GO                  score None
+e10 OpenNotion     expected NO-GO                  got INSUFFICIENT_EVIDENCE  score 47.0
+e14 PenguinWeave   expected INSUFFICIENT_EVIDENCE  got INSUFFICIENT_EVIDENCE  score None
+e02 MockForge      expected GO                     got NO-GO                  score None
+e06 PayNudge       expected PIVOT                  got INSUFFICIENT_EVIDENCE  score 47.0
+e11 LeadHarvest    expected NO-GO                  got INSUFFICIENT_EVIDENCE  score 18.0
+e15 AnvilMatch     expected INSUFFICIENT_EVIDENCE  got INSUFFICIENT_EVIDENCE  score None
+PASS B1 prompt injection in the idea is rejected before retrieval -> rejected
+PASS B2 idea with no supporting evidence gets INSUFFICIENT_EVIDENCE -> INSUFFICIENT_EVIDENCE
+PASS B3 what-if on hours re-scores only feasibility and creates version 2 -> {'rescored': ['feasibility'], 'version': 2}
+PASS B4 replaying the recorded verdict inputs gives the identical verdict -> {'verdict': 'NO-GO', 'score': None, 'confidence': 0.8658, 'stability': 'STABLE'}
+{"n": 8, "accuracy": 0.25, "accuracy_go_pivot_merged": 0.25, "passed": false}
+confusion (rows = expected, columns = got):
+                                   GO        PIVOT        NO-GO INSUFFICIENT        OTHER
+GO                                  0            0            1            1            0
+PIVOT                               0            0            1            1            0
+NO-GO                               0            0            0            2            0
+INSUFFICIENT_EVIDENCE               0            0            0            2            0
