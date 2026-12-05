@@ -153,3 +153,24 @@ def test_trace_records_dimension_scores_and_verdict_inputs_for_replay(o):
     score_done = next(e for e in run["trace"] if e["step"] == "score" and e["status"] == "done")
     assert score_done["detail"]["scores"]["feasibility"] == 3.5
     assert run["verdict_request"]["scores"] and run["verdict_request"]["run_id"] == run["run_id"]
+
+
+def test_client_retries_when_a_module_drops_the_connection(monkeypatch):
+    from src import clients
+    calls = []
+
+    class R:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"items": [1]}
+
+    def flaky(*a, **k):
+        calls.append(1)
+        if len(calls) < 3:
+            raise clients.httpx.RemoteProtocolError("Server disconnected")
+        return R()
+    monkeypatch.setattr(clients.httpx, "post", flaky)
+    monkeypatch.setattr(clients.time, "sleep", lambda s: None)
+    assert clients.search("q") == [1] and len(calls) == 3
