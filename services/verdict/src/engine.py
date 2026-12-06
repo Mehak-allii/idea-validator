@@ -73,20 +73,22 @@ def shift_weight(weights: dict[str, float], dim: str, factor: float) -> dict[str
 
 
 # ---------------------------------------------------------------- gates
-def check_gates(g: GateInput, profile: Profile, scores: dict[str, float]) -> tuple[dict, Optional[str], Optional[str]]:
+def check_gates(g: GateInput, profile: Profile, scores: dict[str, float],
+                cfg: Optional[EngineConfig] = None) -> tuple[dict, Optional[str], Optional[str]]:
     """Returns (gates, failed_verdict, reason). Order matters: first failure decides."""
+    cfg = cfg or EngineConfig()
     gates = {"evidence": "pass", "feasibility": "pass", "risk": "pass", "duplicate": "pass"}
-
-    if g.n_sources < 3 or g.n_platforms < 2:
+    ns, npf = cfg.min_sources, cfg.min_platforms
+    if g.n_sources < ns or g.n_platforms < npf:
         gates["evidence"] = "fail"
         missing = []
-        if g.n_sources < 3:
-            missing.append(f"{3 - g.n_sources} more independent source(s) (have {g.n_sources}, need 3)")
-        if g.n_platforms < 2:
-            missing.append(f"{2 - g.n_platforms} more platform(s) (have {g.n_platforms}, need 2)")
+        if g.n_sources < ns:
+            missing.append(f"{ns - g.n_sources} more independent source(s) (have {g.n_sources}, need {ns})")
+        if g.n_platforms < npf:
+            missing.append(f"{npf - g.n_platforms} more platform(s) (have {g.n_platforms}, need {npf})")
         return gates, "INSUFFICIENT_EVIDENCE", "Missing: " + "; ".join(missing)
 
-    available = profile.available_hours
+    available = profile.available_hours * cfg.effort_slack
     if g.est_effort_hours > available:
         gates["feasibility"] = "fail"
         gap = g.est_effort_hours - available
@@ -177,7 +179,7 @@ def decide(req: VerdictRequest, cfg: EngineConfig) -> Verdict:
 
     # Scorers that abstained (no evidence) -> cannot decide
     abstained = [d for d in DIMENSIONS if by_dim[d].abstained]
-    gates, failed, reason = check_gates(req.gates, req.profile, scores)
+    gates, failed, reason = check_gates(req.gates, req.profile, scores, cfg)
     conf = overall_confidence(confs, req.gates.n_sources)
 
     if failed:

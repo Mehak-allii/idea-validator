@@ -191,3 +191,11 @@ def test_bad_weights_raise():
                                        "portfolio": {d: 10 for d in DIMENSIONS}})
     with pytest.raises(ValueError):
         decide(make_req(), bad)
+
+
+def test_gate_thresholds_come_from_config():
+    req = make_req(gates=GateInput(n_sources=2, n_platforms=1, est_effort_hours=260))   # 240 h available
+    assert decide(req, CFG).verdict == "INSUFFICIENT_EVIDENCE"
+    loose = EngineConfig(min_sources=2, min_platforms=1)
+    assert decide(req, loose).verdict == "NO-GO"                                       # now the effort gate decides
+    assert decide(req, EngineConfig(min_sources=2, min_platforms=1, effort_slack=1.25)).verdict in ("GO", "PIVOT")

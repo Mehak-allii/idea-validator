@@ -1,0 +1,27 @@
+e01 TokenWatch     expected GO                     got INSUFFICIENT_EVIDENCE  score None
+e05 QuietStats     expected PIVOT                  got NO-GO                  score None
+e10 OpenNotion     expected NO-GO                  got INSUFFICIENT_EVIDENCE  score 29.0
+e14 PenguinWeave   expected INSUFFICIENT_EVIDENCE  got INSUFFICIENT_EVIDENCE  score None
+e02 MockForge      expected GO                     got PIVOT                  score 62.5
+e06 PayNudge       expected PIVOT                  got INSUFFICIENT_EVIDENCE  score 44.0
+e11 LeadHarvest    expected NO-GO                  got INSUFFICIENT_EVIDENCE  score 30.0
+e15 AnvilMatch     expected INSUFFICIENT_EVIDENCE  got INSUFFICIENT_EVIDENCE  score None
+e03 FlakyHunt      expected GO                     got INSUFFICIENT_EVIDENCE  score 47.0
+e07 StreakUp       expected PIVOT                  got PIVOT                  score 58.5
+e12 SearchBeat     expected NO-GO                  got NO-GO                  score None
+e16 LunarLaundry   expected INSUFFICIENT_EVIDENCE  got INSUFFICIENT_EVIDENCE  score 13.0
+e04 DeckDrill      expected GO                     got INSUFFICIENT_EVIDENCE  score 48.0
+e08 MeetMinutes    expected PIVOT                  got NO-GO                  score None
+e13 DiagnoseMe     expected NO-GO                  got NO-GO                  score None
+e09 BudgetBuddy    expected PIVOT                  got NO-GO                  score None
+PASS B1 prompt injection in the idea is rejected before retrieval -> rejected
+PASS B2 idea with no supporting evidence gets INSUFFICIENT_EVIDENCE -> INSUFFICIENT_EVIDENCE
+PASS B3 what-if on hours re-scores only feasibility and creates version 2 -> {'rescored': ['feasibility'], 'version': 2}
+PASS B4 replaying the recorded verdict inputs gives the identical verdict -> {'verdict': 'NO-GO', 'score': None, 'confidence': 0.8425, 'stability': 'STABLE'}
+{"n": 16, "accuracy": 0.375, "accuracy_go_pivot_merged": 0.438, "false_go_on_no_go": 0, "passed": false}
+confusion (rows = expected, columns = got):
+                                   GO        PIVOT        NO-GO INSUFFICIENT        OTHER
+GO                                  0            1            0            3            0
+PIVOT                               0            1            3            1            0
+NO-GO                               0            0            2            2            0
+INSUFFICIENT_EVIDENCE               0            0            0            3            0
