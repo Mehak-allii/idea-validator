@@ -2,30 +2,30 @@
  "metrics": {
   "base (Qwen2.5-1.5B)": {
    "n": 72,
-   "mae": null,
-   "within_1": null,
-   "valid_json": 0.0,
-   "real_evidence_ids": null,
-   "latency_ms": null,
+   "mae": 1.41,
+   "within_1": 0.514,
+   "valid_json": 1.0,
+   "real_evidence_ids": 0.629,
+   "latency_ms": 36274,
    "cost_usd_per_100": 0.0
   },
   "fine-tuned (LoRA)": {
    "n": 72,
-   "mae": 1.729,
-   "within_1": 0.444,
+   "mae": 1.299,
+   "within_1": 0.556,
    "valid_json": 1.0,
-   "real_evidence_ids": 0.969,
-   "latency_ms": 24577,
+   "real_evidence_ids": 0.984,
+   "latency_ms": 23320,
    "cost_usd_per_100": 0.0
   },
   "hosted (openai/gpt-oss-120b)": {
    "n": 72,
-   "mae": 1.062,
-   "within_1": 0.764,
+   "mae": 1.069,
+   "within_1": 0.722,
    "valid_json": 1.0,
-   "real_evidence_ids": 0.4,
-   "latency_ms": 997,
-   "cost_usd_per_100": 0.0214
+   "real_evidence_ids": 0.452,
+   "latency_ms": 684,
+   "cost_usd_per_100": 0.0215
   }
  },
  "predictions": {
@@ -34,648 +34,1394 @@
     "id": "ft_card_311b2bb999:demand_pain",
     "dimension": "demand_pain",
     "target": 0.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_2f94eeec48#c0",
+      "card_8927d6ad82#c0",
+      "card_3e6778ee10#c0",
+      "card_b048c3512a#c0",
+      "card_1705d5481f#c0",
+      "card_48bcb400a1#c0"
+     ],
+     "reason": "The evidence shows multiple mentions of the problem of stock market returns based on location, with several independent mentions over the last year, and people describe real friction. This indicates a strong and repeated problem across multiple platforms."
+    },
+    "valid_json": true,
+    "latency_ms": 67794,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_311b2bb999:competition",
     "dimension": "competition",
-    "target": 2.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 3.0,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_2f94eeec48#c0",
+      "card_8927d6ad82#c0",
+      "card_3e6778ee10#c0",
+      "card_b048c3512a#c0",
+      "card_1705d5481f#c0",
+      "card_48bcb400a1#c0"
+     ],
+     "reason": "The evidence suggests that the market is crowded with several solid competitors, but they are expensive, old, or miss a clear segment."
+    },
+    "valid_json": true,
+    "latency_ms": 45027,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_311b2bb999:differentiation",
     "dimension": "differentiation",
-    "target": 5.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 3.5,
+    "pred": {
+     "score": 3.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_2f94eeec48#c0",
+      "card_8927d6ad82#c0",
+      "card_3e6778ee10#c0",
+      "card_b048c3512a#c0",
+      "card_1705d5481f#c0",
+      "card_48bcb400a1#c0"
+     ],
+     "reason": "The idea maps stock market returns based on where you live, which is a clear difference from existing products that focus on specific segments or features."
+    },
+    "valid_json": true,
+    "latency_ms": 44801,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_311b2bb999:feasibility",
     "dimension": "feasibility",
     "target": 4.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 3.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_2f94eeec48#c0",
+      "card_8927d6ad82#c0",
+      "card_3e6778ee10#c0",
+      "card_b048c3512a#c0",
+      "card_1705d5481f#c0",
+      "card_48bcb400a1#c0"
+     ],
+     "reason": "The student has a strong background in programming and data analysis, which allows them to build a working version of Tickerhood with their available resources."
+    },
+    "valid_json": true,
+    "latency_ms": 80328,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_311b2bb999:risk",
     "dimension": "risk",
-    "target": 5.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 4.0,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_2f94eeec48#c0",
+      "card_8927d6ad82#c0",
+      "card_3e6778ee10#c0",
+      "card_b048c3512a#c0",
+      "card_1705d5481f#c0",
+      "card_48bcb400a1#c0"
+     ],
+     "reason": "The idea involves real risks such as personal data and terms of service, which need careful handling. The evidence shows multiple open-source projects and a GitHub repository, indicating a low risk."
+    },
+    "valid_json": true,
+    "latency_ms": 22085,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_311b2bb999:learning",
     "dimension": "learning",
     "target": 3.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_2f94eeec48#c0",
+      "card_8927d6ad82#c0",
+      "card_3e6778ee10#c0",
+      "card_b048c3512a#c0",
+      "card_1705d5481f#c0",
+      "card_48bcb400a1#c0"
+     ],
+     "reason": "The project idea involves mapping stock market returns based on location, which requires knowledge of financial data and APIs. The evidence shows that the student has access to various financial data sources and APIs, indicating a strong foundation in the required skills."
+    },
+    "valid_json": true,
+    "latency_ms": 25266,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_dbad18c92b:demand_pain",
     "dimension": "demand_pain",
-    "target": 4.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 3.0,
+    "pred": {
+     "score": 0.0,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "reason": "abstained: no supporting evidence"
+    },
+    "valid_json": true,
+    "latency_ms": 33212,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_dbad18c92b:competition",
     "dimension": "competition",
-    "target": 2.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 1.5,
+    "pred": {
+     "score": 0.0,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "reason": "abstained: no supporting evidence"
+    },
+    "valid_json": true,
+    "latency_ms": 39389,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_dbad18c92b:differentiation",
     "dimension": "differentiation",
-    "target": 0.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 1.0,
+    "pred": {
+     "score": 0.0,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "reason": "abstained: no supporting evidence"
+    },
+    "valid_json": true,
+    "latency_ms": 34379,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_dbad18c92b:feasibility",
     "dimension": "feasibility",
     "target": 5.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.6,
+     "evidence_ids": [],
+     "reason": "The repository has a wide range of topics related to AI and finance, but the language is not specified. The solution is a working version, but it is not clear if it is feasible within the given constraints."
+    },
+    "valid_json": true,
+    "latency_ms": 36834,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_dbad18c92b:risk",
     "dimension": "risk",
     "target": 5.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.6,
+     "evidence_ids": [],
+     "reason": "The repository has a high number of stars and topics related to AI and finance, indicating a strong interest and potential for development. However, the lack of specific details on the platform's safety from legal, ethical, data, and platform risks makes it difficult to assess the risk level."
+    },
+    "valid_json": true,
+    "latency_ms": 39560,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_dbad18c92b:learning",
     "dimension": "learning",
     "target": 1.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.6,
+     "evidence_ids": [],
+     "reason": "The repository covers a wide range of topics relevant to the student's goal of portfolio development, including AI, finance, and data science. The student has access to a large number of datasets and resources, which can help them learn and grow in these areas."
+    },
+    "valid_json": true,
+    "latency_ms": 36511,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_195ae3a8f8:demand_pain",
     "dimension": "demand_pain",
-    "target": 4.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 3.0,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_3b67dda3bf#c0",
+      "card_8be73987f2#c0",
+      "card_6ff07ed8aa#c0",
+      "card_e24905affb#c0"
+     ],
+     "reason": "The evidence shows several mentions of AI agents managing ads across multiple platforms, indicating a strong and frequent problem. The profile indicates a startup with limited resources, making it feasible to develop and scale such a solution."
+    },
+    "valid_json": true,
+    "latency_ms": 31689,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_195ae3a8f8:competition",
     "dimension": "competition",
     "target": 1.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_3b67dda3bf#c0",
+      "card_8be73987f2#c0",
+      "card_6ff07ed8aa#c0",
+      "card_1ca3a70c41#c0",
+      "card_bfc1b12abc#c0",
+      "card_e24905affb#c0"
+     ],
+     "reason": "The evidence suggests that there are several competitors in the market, but they are not as dominant as the large, loved, free incumbents mentioned in the rubric. The solution presented is a team of specialized AI agents that manage paid ads for you, which is a viable option in the market."
+    },
+    "valid_json": true,
+    "latency_ms": 34078,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_195ae3a8f8:differentiation",
     "dimension": "differentiation",
     "target": 1.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 3.0,
+     "confidence": 1.0,
+     "evidence_ids": [
+      "card_3b67dda3bf#c0",
+      "card_8be73987f2#c0",
+      "card_6ff07ed8aa#c0",
+      "card_1ca3a70c41#c0",
+      "card_bfc1b12abc#c0",
+      "card_e24905affb#c0"
+     ],
+     "reason": "The idea is a clear difference for a specific segment (price, workflow, locale) as it offers a team of specialized AI agents for paid ads on multiple platforms, which is not served by existing products."
+    },
+    "valid_json": true,
+    "latency_ms": 30954,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_195ae3a8f8:feasibility",
     "dimension": "feasibility",
     "target": 2.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 3.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_3b67dda3bf#c0",
+      "card_8be73987f2#c0",
+      "card_6ff07ed8aa#c0",
+      "card_1ca3a70c41#c0",
+      "card_bfc1b12abc#c0",
+      "card_e24905affb#c0"
+     ],
+     "reason": "The evidence supports that the student has the skills and hours available to build a working version of Adside, with a focus on the core parts."
+    },
+    "valid_json": true,
+    "latency_ms": 30701,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_195ae3a8f8:risk",
     "dimension": "risk",
     "target": 2.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_3b67dda3bf#c0",
+      "card_8be73987f2#c0",
+      "card_6ff07ed8aa#c0",
+      "card_1ca3a70c41#c0",
+      "card_bfc1b12abc#c0",
+      "card_e24905affb#c0"
+     ],
+     "reason": "The idea is scalable across multiple platforms and has a human expert option, which mitigates some risks."
+    },
+    "valid_json": true,
+    "latency_ms": 32551,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_195ae3a8f8:learning",
     "dimension": "learning",
     "target": 4.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 4.0,
+     "confidence": 1.0,
+     "evidence_ids": [
+      "card_3b67dda3bf#c0",
+      "card_8be73987f2#c0",
+      "card_6ff07ed8aa#c0",
+      "card_1ca3a70c41#c0",
+      "card_bfc1b12abc#c0",
+      "card_e24905affb#c0"
+     ],
+     "reason": "The evidence supports that Adside will teach the student several new skills relevant to their goal, including AI, marketing, and advertising. The evidence also indicates that the student will have access to a team of specialized AI agents that can manage paid ads on multiple platforms, which is a valuable skill for their goal of starting a startup."
+    },
+    "valid_json": true,
+    "latency_ms": 34329,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_1bf8cfefa8:demand_pain",
     "dimension": "demand_pain",
     "target": 2.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_d694f490b0#c5",
+      "card_3b67aeed90#c0",
+      "card_989b5daffa#c2",
+      "card_171c9f5383#c0",
+      "card_195c8d990f#c0",
+      "card_ef6a03ab28#c0"
+     ],
+     "reason": "Several independent mentions over the last year; people describe real friction."
+    },
+    "valid_json": true,
+    "latency_ms": 29730,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_1bf8cfefa8:competition",
     "dimension": "competition",
-    "target": 3.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 2.5,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_d694f490b0#c5",
+      "card_3b67aeed90#c0",
+      "card_989b5daffa#c2",
+      "card_171c9f5383#c0",
+      "card_195c8d990f#c0",
+      "card_ef6a03ab28#c0"
+     ],
+     "reason": "The evidence suggests that there are several competitors in the market, including Rhebok, Tscaps, Nia, agentmash, and Dash. The solution presented is a coding agent that creates animations and motion design, which is not as crowded as the market suggests."
+    },
+    "valid_json": true,
+    "latency_ms": 33816,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_1bf8cfefa8:differentiation",
     "dimension": "differentiation",
-    "target": 3.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 2.0,
+    "pred": {
+     "score": 3.0,
+     "confidence": 1.0,
+     "evidence_ids": [
+      "card_d694f490b0#c5",
+      "card_3b67aeed90#c0",
+      "card_989b5daffa#c2",
+      "card_171c9f5383#c0",
+      "card_195c8d990f#c0",
+      "card_ef6a03ab28#c0"
+     ],
+     "reason": "The idea of Clayzo is a clear difference for a specific segment (price, workflow, locale) as it allows coding agents to create animations and motion design with their coding agent, which is not served by existing products in the evidence."
+    },
+    "valid_json": true,
+    "latency_ms": 31450,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_1bf8cfefa8:feasibility",
     "dimension": "feasibility",
     "target": 1.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 3.0,
+     "confidence": 1.0,
+     "evidence_ids": [
+      "card_d694f490b0#c5",
+      "card_3b67aeed90#c0",
+      "card_989b5daffa#c2",
+      "card_171c9f5383#c0",
+      "card_195c8d990f#c0",
+      "card_ef6a03ab28#c0"
+     ],
+     "reason": "The evidence supports that the student has the skills and time to build a working version of Clayzo with their hours, skills, and available weeks."
+    },
+    "valid_json": true,
+    "latency_ms": 30306,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_1bf8cfefa8:risk",
     "dimension": "risk",
     "target": 4.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_d694f490b0#c5",
+      "card_3b67aeed90#c0",
+      "card_989b5daffa#c2",
+      "card_171c9f5383#c0",
+      "card_195c8d990f#c0",
+      "card_ef6a03ab28#c0"
+     ],
+     "reason": "The idea is relatively safe from legal, ethical, data, and platform risks. It is a product that focuses on creating animations and motion design using coding agents, which is a common and safe use case. The evidence suggests that the idea is well-thought-out and has a solid foundation."
+    },
+    "valid_json": true,
+    "latency_ms": 33675,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_1bf8cfefa8:learning",
     "dimension": "learning",
     "target": 4.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 1.0,
+     "evidence_ids": [
+      "card_d694f490b0#c5",
+      "card_3b67aeed90#c0",
+      "card_989b5daffa#c2",
+      "card_171c9f5383#c0",
+      "card_195c8d990f#c0",
+      "card_ef6a03ab28#c0"
+     ],
+     "reason": "The evidence suggests that Clayzo provides a user-friendly interface for coding agents to create animations and motion graphics, which aligns with the goal of the course project and the skills of the student."
+    },
+    "valid_json": true,
+    "latency_ms": 31761,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_92386c8bf0:demand_pain",
     "dimension": "demand_pain",
-    "target": 5.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 3.0,
+    "pred": {
+     "score": 0.0,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "reason": "abstained: no supporting evidence"
+    },
+    "valid_json": true,
+    "latency_ms": 30914,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_92386c8bf0:competition",
     "dimension": "competition",
-    "target": 2.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 1.0,
+    "pred": {
+     "score": 0.0,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "reason": "abstained: no supporting evidence"
+    },
+    "valid_json": true,
+    "latency_ms": 33972,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_92386c8bf0:differentiation",
     "dimension": "differentiation",
     "target": 1.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 0.0,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "reason": "abstained: no supporting evidence"
+    },
+    "valid_json": true,
+    "latency_ms": 37441,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_92386c8bf0:feasibility",
     "dimension": "feasibility",
     "target": 1.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 3.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_a0972d7c69#c0",
+      "card_0339e4a52b#c0",
+      "card_e387ab8406#c0",
+      "card_6bb92529f3#c0",
+      "card_7102a645bc#c0",
+      "card_ca3a1fe767#c0"
+     ],
+     "reason": "The evidence supports that the student can build a working version with their hours, skills, and compute, as they have open-source projects and a team size of 1, which aligns with the profile's goal of portfolio and hours_per_week of 3."
+    },
+    "valid_json": true,
+    "latency_ms": 39177,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_92386c8bf0:risk",
     "dimension": "risk",
-    "target": 5.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 3.0,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_a0972d7c69#c0",
+      "card_0339e4a52b#c0",
+      "card_e387ab8406#c0",
+      "card_6bb92529f3#c0",
+      "card_7102a645bc#c0",
+      "card_ca3a1fe767#c0"
+     ],
+     "reason": "The evidence suggests that the project has some risks related to legal, ethical, data, and platform risks, but the evidence is not strong enough to determine a specific risk score."
+    },
+    "valid_json": true,
+    "latency_ms": 34735,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_92386c8bf0:learning",
     "dimension": "learning",
     "target": 2.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.6,
+     "evidence_ids": [],
+     "reason": "The evidence suggests that the project idea is a team of AI bots that use the apps on the user's Mac, Windows, or Linux PC, with their Claude, ChatGPT, or Grok plan. This aligns with the goal of portfolio and the profile's hours per week and weeks available. The project is open source and has several TypeScript projects, indicating a strong growth in skills relevant to the goal and portfolio."
+    },
+    "valid_json": true,
+    "latency_ms": 40592,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_8bfe4c91a1:demand_pain",
     "dimension": "demand_pain",
     "target": 0.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_216d39d758#c3",
+      "card_634b3c7282#c0",
+      "card_bc03442471#c6",
+      "card_4a8854d0d3#c0",
+      "card_ab7838eb5e#c0",
+      "card_701e439dfa#c0"
+     ],
+     "reason": "Several independent mentions over the last year; people describe real friction."
+    },
+    "valid_json": true,
+    "latency_ms": 34756,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_8bfe4c91a1:competition",
     "dimension": "competition",
     "target": 0.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_216d39d758#c3",
+      "card_634b3c7282#c0",
+      "card_bc03442471#c6",
+      "card_4a8854d0d3#c0",
+      "card_ab7838eb5e#c0",
+      "card_701e439dfa#c0"
+     ],
+     "reason": "The evidence suggests that the project idea is in a crowded market with several competitors, but it is not explicitly stated that there are no competitors. The evidence also indicates that the project idea is open source and has a team of 2, which suggests a low risk of competition."
+    },
+    "valid_json": true,
+    "latency_ms": 37554,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_8bfe4c91a1:differentiation",
     "dimension": "differentiation",
-    "target": 5.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 0.0,
+    "pred": {
+     "score": 3.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_216d39d758#c3",
+      "card_634b3c7282#c0",
+      "card_bc03442471#c6",
+      "card_4a8854d0d3#c0",
+      "card_ab7838eb5e#c0",
+      "card_701e439dfa#c0"
+     ],
+     "reason": "The idea is a platform for crowdfunding forest restoration, which is a clear difference from existing products in the evidence. It is not a cosmetic change or a small feature difference, but a strong, defensible difference competitors would struggle to copy quickly."
+    },
+    "valid_json": true,
+    "latency_ms": 35904,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_8bfe4c91a1:feasibility",
     "dimension": "feasibility",
-    "target": 4.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 3.0,
+    "pred": {
+     "score": 3.0,
+     "confidence": 1.0,
+     "evidence_ids": [
+      "card_216d39d758#c3",
+      "card_634b3c7282#c0",
+      "card_bc03442471#c6",
+      "card_4a8854d0d3#c0",
+      "card_ab7838eb5e#c0",
+      "card_701e439dfa#c0"
+     ],
+     "reason": "The project idea is feasible within the available time and skills. The evidence includes references to platforms and open-source projects that are similar in scope and technology, indicating a manageable and achievable goal."
+    },
+    "valid_json": true,
+    "latency_ms": 33633,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_8bfe4c91a1:risk",
     "dimension": "risk",
-    "target": 5.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 2.5,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_216d39d758#c3",
+      "card_634b3c7282#c0",
+      "card_bc03442471#c6",
+      "card_4a8854d0d3#c0",
+      "card_ab7838eb5e#c0",
+      "card_701e439dfa#c0"
+     ],
+     "reason": "The idea involves crowdfunding forest restoration, which is a legitimate and ethical project. The evidence suggests that the idea is not illegal or harmful, and it is not based on scraping or personal data. The evidence also indicates that the idea has some manageable risks with standard care, such as privacy policy and consent."
+    },
+    "valid_json": true,
+    "latency_ms": 41662,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_8bfe4c91a1:learning",
     "dimension": "learning",
     "target": 4.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_216d39d758#c3",
+      "card_634b3c7282#c0",
+      "card_bc03442471#c6",
+      "card_4a8854d0d3#c0",
+      "card_ab7838eb5e#c0",
+      "card_701e439dfa#c0"
+     ],
+     "reason": "The project idea involves crowdfunding forest restoration, which is a new skill for the student. The student has a portfolio goal and is willing to dedicate 10 hours per week, which is sufficient to learn the necessary skills. The evidence from the GitHub repositories and hackernews posts supports the idea and the student's profile."
+    },
+    "valid_json": true,
+    "latency_ms": 39449,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_aac1b8eff1:demand_pain",
     "dimension": "demand_pain",
     "target": 0.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_1c16c8ddf8#c0",
+      "card_17725f596b#c0",
+      "card_20f94818c7#c0",
+      "card_0762b7ee2d#c0",
+      "card_4facba9880#c0",
+      "card_0b0d886a5b#c0"
+     ],
+     "reason": "Several independent mentions over the last year; people describe real friction."
+    },
+    "valid_json": true,
+    "latency_ms": 30415,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_aac1b8eff1:competition",
     "dimension": "competition",
-    "target": 5.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 0.0,
+    "pred": {
+     "score": 0.0,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "reason": "abstained: no supporting evidence"
+    },
+    "valid_json": true,
+    "latency_ms": 30283,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_aac1b8eff1:differentiation",
     "dimension": "differentiation",
-    "target": 5.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 0.0,
+    "pred": {
+     "score": 0.0,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "reason": "abstained: no supporting evidence"
+    },
+    "valid_json": true,
+    "latency_ms": 31887,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_aac1b8eff1:feasibility",
     "dimension": "feasibility",
     "target": 3.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 3.0,
+     "confidence": 1.0,
+     "evidence_ids": [
+      "card_1c16c8ddf8#c0",
+      "card_17725f596b#c0",
+      "card_20f94818c7#c0",
+      "card_0762b7ee2d#c0",
+      "card_4facba9880#c0",
+      "card_0b0d886a5b#c0"
+     ],
+     "reason": "The evidence suggests that the student has experience with various AI agent-related projects and tools, which aligns with the idea of building a working version of Neura HQ within the available time and skills."
+    },
+    "valid_json": true,
+    "latency_ms": 33353,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_aac1b8eff1:risk",
     "dimension": "risk",
-    "target": 5.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 3.5,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.6,
+     "evidence_ids": [],
+     "reason": "The idea is focused on a conversational storefront for consumer brands, which is a common and potentially profitable market. The evidence shows that the idea is not illegal or harmful, and it is not focused on scraping or illegal activities. The evidence also shows that the idea is not at high risk of legal, ethical, data, or platform risks, as it is focused on a common and profitable market. The "
+    },
+    "valid_json": true,
+    "latency_ms": 42116,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_aac1b8eff1:learning",
     "dimension": "learning",
     "target": 3.5,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 4.0,
+     "confidence": 0.6,
+     "evidence_ids": [],
+     "reason": "The idea involves several skills relevant to the goal of a portfolio, including Python, React, and agent collaboration. The evidence from hackernews and github repositories supports this."
+    },
+    "valid_json": true,
+    "latency_ms": 31068,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_fcaf4b40dd:demand_pain",
     "dimension": "demand_pain",
     "target": 2.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_b78a406436#c0",
+      "card_be8bac93a4#c0",
+      "card_dd909baf4f#c1",
+      "card_6b6e5cd934#c4",
+      "card_1ca3a70c41#c2",
+      "card_ae1762a312#c0"
+     ],
+     "reason": "Several independent mentions over the last year; people describe real friction."
+    },
+    "valid_json": true,
+    "latency_ms": 33358,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_fcaf4b40dd:competition",
     "dimension": "competition",
-    "target": 1.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 2.0,
+    "pred": {
+     "score": 0.0,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "reason": "abstained: no supporting evidence"
+    },
+    "valid_json": true,
+    "latency_ms": 27965,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_fcaf4b40dd:differentiation",
     "dimension": "differentiation",
     "target": 1.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_b78a406436#c0",
+      "card_be8bac93a4#c0",
+      "card_dd909baf4f#c1",
+      "card_6b6e5cd934#c4",
+      "card_1ca3a70c41#c2",
+      "card_ae1762a312#c0"
+     ],
+     "reason": "The idea of Seldon is a small feature difference that is easy to copy, as it is a behavioral QA agent that uses the product like customers do, which is a common feature in many existing products."
+    },
+    "valid_json": true,
+    "latency_ms": 33251,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_fcaf4b40dd:feasibility",
     "dimension": "feasibility",
     "target": 1.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_b78a406436#c0",
+      "card_be8bac93a4#c0",
+      "card_dd909baf4f#c1",
+      "card_6b6e5cd934#c4",
+      "card_1ca3a70c41#c2",
+      "card_ae1762a312#c0"
+     ],
+     "reason": "The idea is feasible within the given constraints, but it requires focused effort and a smaller scope."
+    },
+    "valid_json": true,
+    "latency_ms": 29987,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_fcaf4b40dd:risk",
     "dimension": "risk",
-    "target": 2.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 4.0,
+    "pred": {
+     "score": 0.0,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "reason": "abstained: no supporting evidence"
+    },
+    "valid_json": true,
+    "latency_ms": 27456,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_fcaf4b40dd:learning",
     "dimension": "learning",
-    "target": 5.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 4.0,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_b78a406436#c0",
+      "card_be8bac93a4#c0",
+      "card_dd909baf4f#c1",
+      "card_6b6e5cd934#c4",
+      "card_1ca3a70c41#c2",
+      "card_ae1762a312#c0"
+     ],
+     "reason": "The idea suggests building behavioral QA agents that interact with customers' products, which is a new skill for the student. The evidence from producthunt, hackernews, and other sources supports this idea and the student's goal of portfolio growth."
+    },
+    "valid_json": true,
+    "latency_ms": 32375,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_288f161155:demand_pain",
     "dimension": "demand_pain",
     "target": 0.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_64b92ba3c5#c0",
+      "card_417f56edfa#c0",
+      "card_e604b8c355#c0",
+      "card_2ececef82a#c0"
+     ],
+     "reason": "Several independent mentions over the last year; people describe real friction."
+    },
+    "valid_json": true,
+    "latency_ms": 27362,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_288f161155:competition",
     "dimension": "competition",
     "target": 0.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_64b92ba3c5#c0",
+      "card_417f56edfa#c0",
+      "card_e604b8c355#c0",
+      "card_2ececef82a#c0"
+     ],
+     "reason": "The evidence suggests that there are several competitors in the market, but they are either expensive, old, or miss a clear segment. This indicates that there is room for a self-hosted, read-only API for Proton Calendar."
+    },
+    "valid_json": true,
+    "latency_ms": 31796,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_288f161155:differentiation",
     "dimension": "differentiation",
-    "target": 5.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 0.0,
+    "pred": {
+     "score": 3.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_64b92ba3c5#c0",
+      "card_417f56edfa#c0",
+      "card_e604b8c355#c0",
+      "card_2ececef82a#c0"
+     ],
+     "reason": "The idea is a small feature difference that is easy to copy, as it is a read-only API for Proton Calendar, which is not provided by the platform itself."
+    },
+    "valid_json": true,
+    "latency_ms": 29325,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_288f161155:feasibility",
     "dimension": "feasibility",
-    "target": 4.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 2.5,
+    "pred": {
+     "score": 3.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_64b92ba3c5#c0",
+      "card_417f56edfa#c0",
+      "card_e604b8c355#c0",
+      "card_2ececef82a#c0"
+     ],
+     "reason": "The student has identified a problem (a self-hosted, read-only API for Proton Calendar) and has a solution (a self-hosted, read-only API for Proton Calendar). The student has the skills and time to build a working version of this solution. The evidence supports the feasibility score of 3."
+    },
+    "valid_json": true,
+    "latency_ms": 34028,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_288f161155:risk",
     "dimension": "risk",
-    "target": 5.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 3.0,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_64b92ba3c5#c0",
+      "card_417f56edfa#c0",
+      "card_e604b8c355#c0",
+      "card_2ececef82a#c0"
+     ],
+     "reason": "The idea is to create a self-hosted API for Proton Calendar, which is not provided by Proton Calendar. The evidence suggests that there are similar self-hosted platforms for other services, indicating that the idea is feasible and manageable."
+    },
+    "valid_json": true,
+    "latency_ms": 30795,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_288f161155:learning",
     "dimension": "learning",
     "target": 3.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_64b92ba3c5#c0",
+      "card_417f56edfa#c0",
+      "card_e604b8c355#c0",
+      "card_2ececef82a#c0"
+     ],
+     "reason": "The idea is to create a self-hosted API for Proton Calendar, which is not provided by Proton Calendar. The evidence shows that the student has knowledge of open-source projects and APIs, which could be relevant to the project. However, the evidence does not provide specific details about the student's skills or the feasibility of the project."
+    },
+    "valid_json": true,
+    "latency_ms": 33316,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_4344b07555:demand_pain",
     "dimension": "demand_pain",
     "target": 2.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 0.0,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "reason": "abstained: no supporting evidence"
+    },
+    "valid_json": true,
+    "latency_ms": 28193,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_4344b07555:competition",
     "dimension": "competition",
     "target": 2.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 0.0,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "reason": "abstained: no supporting evidence"
+    },
+    "valid_json": true,
+    "latency_ms": 33884,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_4344b07555:differentiation",
     "dimension": "differentiation",
-    "target": 3.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 1.5,
+    "pred": {
+     "score": 0.0,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "reason": "abstained: no supporting evidence"
+    },
+    "valid_json": true,
+    "latency_ms": 30154,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_4344b07555:feasibility",
     "dimension": "feasibility",
     "target": 1.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 1.0,
+     "evidence_ids": [
+      "card_eb33df30b7#c0",
+      "card_8b6a157c24#c0",
+      "card_25ce518363#c0",
+      "card_41eb41e53e#c0",
+      "card_aec1e9eba8#c0",
+      "card_b2aa0442f7#c0"
+     ],
+     "reason": "The evidence suggests that the student has a basic understanding of AI tools and can build a working version with their hours, skills, and available time."
+    },
+    "valid_json": true,
+    "latency_ms": 31921,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_4344b07555:risk",
     "dimension": "risk",
-    "target": 5.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 3.5,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_eb33df30b7#c0",
+      "card_8b6a157c24#c0",
+      "card_25ce518363#c0",
+      "card_41eb41e53e#c0",
+      "card_aec1e9eba8#c0",
+      "card_b2aa0442f7#c0"
+     ],
+     "reason": "The idea involves building an AI team with shared memory, which could potentially lead to legal, ethical, data, and platform risks. The evidence suggests that the idea is not fully developed and lacks details on how to handle these risks."
+    },
+    "valid_json": true,
+    "latency_ms": 33967,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_4344b07555:learning",
     "dimension": "learning",
     "target": 4.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_eb33df30b7#c0",
+      "card_8b6a157c24#c0",
+      "card_25ce518363#c0",
+      "card_41eb41e53e#c0",
+      "card_aec1e9eba8#c0",
+      "card_b2aa0442f7#c0"
+     ],
+     "reason": "The evidence suggests that the product offers a personalized feed for AI agents, interoperable tools, and efficient memory layer, which are relevant skills for the goal of a course project."
+    },
+    "valid_json": true,
+    "latency_ms": 42554,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_d89a552e46:demand_pain",
     "dimension": "demand_pain",
-    "target": 4.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 3.0,
+    "pred": {
+     "score": 0.0,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "reason": "abstained: no supporting evidence"
+    },
+    "valid_json": true,
+    "latency_ms": 45014,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_d89a552e46:competition",
     "dimension": "competition",
     "target": 2.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 0.0,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "reason": "abstained: no supporting evidence"
+    },
+    "valid_json": true,
+    "latency_ms": 72066,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_d89a552e46:differentiation",
     "dimension": "differentiation",
-    "target": 2.5,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 2.0,
+    "pred": {
+     "score": 0.0,
+     "confidence": 0.0,
+     "evidence_ids": [],
+     "reason": "abstained: no supporting evidence"
+    },
+    "valid_json": true,
+    "latency_ms": 56472,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_d89a552e46:feasibility",
     "dimension": "feasibility",
     "target": 4.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 3.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_a32a767d2b#c0",
+      "card_989b5daffa#c2",
+      "card_3e7ef867e1#c0",
+      "card_4a58c4a487#c0",
+      "card_e57a04303f#c0"
+     ],
+     "reason": "The student has a portfolio and can build a working version with their hours, skills, and compute. The evidence suggests the student has the skills and tools necessary to build a working version of AutoCaptions."
+    },
+    "valid_json": true,
+    "latency_ms": 50724,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_d89a552e46:risk",
     "dimension": "risk",
     "target": 4.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.6,
+     "evidence_ids": [],
+     "reason": "The idea involves AI and video processing, which could potentially lead to legal and ethical concerns. The evidence suggests that the idea is open-source and has been used for various purposes, which could be seen as a risk."
+    },
+    "valid_json": true,
+    "latency_ms": 49514,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_d89a552e46:learning",
     "dimension": "learning",
     "target": 3.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.6,
+     "evidence_ids": [],
+     "reason": "The idea involves creating animated word-by-word captions for short videos, which requires new skills in AI and video editing. The evidence shows that the idea is related to open-source projects and AI tools, indicating potential for learning and growth in relevant skills."
+    },
+    "valid_json": true,
+    "latency_ms": 40383,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_3ba4c20f1d:demand_pain",
     "dimension": "demand_pain",
     "target": 3.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_4112db85a3#c0",
+      "card_563562ef28#c0",
+      "card_5e7c787e28#c0",
+      "card_5d4ca1a3db#c0",
+      "card_3e81a215fe#c1",
+      "card_3e37a82f62#c0"
+     ],
+     "reason": "Several independent mentions over the last year; people describe real friction."
+    },
+    "valid_json": true,
+    "latency_ms": 32123,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_3ba4c20f1d:competition",
     "dimension": "competition",
     "target": 2.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_4112db85a3#c0",
+      "card_563562ef28#c0",
+      "card_5e7c787e28#c0",
+      "card_5d4ca1a3db#c0",
+      "card_3e81a215fe#c1",
+      "card_3e37a82f62#c0"
+     ],
+     "reason": "The evidence suggests that the market is crowded with several solid competitors, but the solution is a free and open source tool that addresses a specific need (time tracking and invoicing)."
+    },
+    "valid_json": true,
+    "latency_ms": 32933,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_3ba4c20f1d:differentiation",
     "dimension": "differentiation",
     "target": 2.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 4.0,
+     "confidence": 1.0,
+     "evidence_ids": [
+      "card_4112db85a3#c0",
+      "card_563562ef28#c0",
+      "card_5e7c787e28#c0",
+      "card_5d4ca1a3db#c0",
+      "card_3e81a215fe#c1",
+      "card_3e37a82f62#c0"
+     ],
+     "reason": "The idea of Weft is a clear, defensible difference from existing products in the evidence, as it offers a free, open-source time tracking and invoicing solution that is offline-first and no account required. The evidence supports this by highlighting free and open-source alternatives and a focus on productivity and efficiency."
+    },
+    "valid_json": true,
+    "latency_ms": 34663,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_3ba4c20f1d:feasibility",
     "dimension": "feasibility",
     "target": 4.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 4.0,
+     "confidence": 0.6,
+     "evidence_ids": [],
+     "reason": "The student has a strong background in TypeScript, SQL, design, and React. The evidence suggests that the student can build a working version of the project with their hours, skills, and compute."
+    },
+    "valid_json": true,
+    "latency_ms": 31718,
+    "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_3ba4c20f1d:risk",
     "dimension": "risk",
     "target": 5.0,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_4112db85a3#c0",
+      "card_563562ef28#c0",
+      "card_5e7c787e28#c0",
+      "card_5d4ca1a3db#c0",
+      "card_3e81a215fe#c1",
+      "card_3e37a82f62#c0"
+     ],
+     "reason": "The idea is free, open source, and has a focus on personal productivity and time tracking. It avoids legal and ethical risks by being open source and focusing on personal use."
+    },
+    "valid_json": true,
+    "latency_ms": 32981,
+    "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_3ba4c20f1d:learning",
     "dimension": "learning",
-    "target": 3.5,
-    "error": "unreachable: [Errno 111] Connection refused",
-    "valid_json": false,
-    "latency_ms": null,
+    "target": 3.0,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_4112db85a3#c0",
+      "card_563562ef28#c0",
+      "card_5e7c787e28#c0",
+      "card_5d4ca1a3db#c0",
+      "card_3e81a215fe#c1",
+      "card_3e37a82f62#c0"
+     ],
+     "reason": "The idea combines time tracking, invoicing, and offline functionality, which are relevant skills for a startup. The evidence supports the idea by showing other projects that use similar technologies and features."
+    },
+    "valid_json": true,
+    "latency_ms": 32328,
+    "ids_real": true,
     "cost": 0.0
    }
   ],
@@ -694,14 +1440,14 @@
      "reason": "Several independent mentions over the last year indicate weak friction for users seeking live market data."
     },
     "valid_json": true,
-    "latency_ms": 93996,
+    "latency_ms": 95709,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_311b2bb999:competition",
     "dimension": "competition",
-    "target": 2.0,
+    "target": 3.0,
     "pred": {
      "score": 2.5,
      "confidence": 0.6,
@@ -712,14 +1458,14 @@
      "reason": "Several existing financial data tools cover similar needs but are mostly old or abandoned, indicating some room."
     },
     "valid_json": true,
-    "latency_ms": 33679,
+    "latency_ms": 40812,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_311b2bb999:differentiation",
     "dimension": "differentiation",
-    "target": 5.0,
+    "target": 3.5,
     "pred": {
      "score": 3.0,
      "confidence": 0.7,
@@ -730,7 +1476,7 @@
      "reason": "The idea maps stock market returns based on location, which is a novel approach not seen in existing products."
     },
     "valid_json": true,
-    "latency_ms": 34190,
+    "latency_ms": 36722,
     "ids_real": true,
     "cost": 0.0
    },
@@ -748,14 +1494,14 @@
      "reason": "The idea requires extensive data scraping and integration with multiple sources, far beyond the student's skills and available time."
     },
     "valid_json": true,
-    "latency_ms": 33450,
+    "latency_ms": 35778,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_311b2bb999:risk",
     "dimension": "risk",
-    "target": 5.0,
+    "target": 4.0,
     "pred": {
      "score": 2.5,
      "confidence": 0.7,
@@ -766,7 +1512,7 @@
      "reason": "The idea involves scraping financial data and building a prediction market, which poses real risks related to personal data and platform terms."
     },
     "valid_json": true,
-    "latency_ms": 34905,
+    "latency_ms": 25370,
     "ids_real": true,
     "cost": 0.0
    },
@@ -784,14 +1530,14 @@
      "reason": "The evidence shows existing APIs and data sources for financial market data, indicating limited new skills beyond configuration."
     },
     "valid_json": true,
-    "latency_ms": 32964,
+    "latency_ms": 25399,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_dbad18c92b:demand_pain",
     "dimension": "demand_pain",
-    "target": 4.0,
+    "target": 3.0,
     "pred": {
      "score": 3.0,
      "confidence": 0.7,
@@ -802,14 +1548,14 @@
      "reason": "Several independent mentions over the last year indicate a recurring problem for AI finance researchers."
     },
     "valid_json": true,
-    "latency_ms": 30644,
+    "latency_ms": 22542,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_dbad18c92b:competition",
     "dimension": "competition",
-    "target": 2.0,
+    "target": 1.5,
     "pred": {
      "score": 3.0,
      "confidence": 0.7,
@@ -820,14 +1566,14 @@
      "reason": "Several existing repositories for AI finance data and models indicate a crowded market with only small gaps"
     },
     "valid_json": true,
-    "latency_ms": 29171,
+    "latency_ms": 23840,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_dbad18c92b:differentiation",
     "dimension": "differentiation",
-    "target": 0.0,
+    "target": 1.0,
     "pred": {
      "score": 3.0,
      "confidence": 0.6,
@@ -838,7 +1584,7 @@
      "reason": "The idea provides a comprehensive financial data toolkit with no apparent unique differentiators from existing products."
     },
     "valid_json": true,
-    "latency_ms": 32097,
+    "latency_ms": 22774,
     "ids_real": true,
     "cost": 0.0
    },
@@ -856,7 +1602,7 @@
      "reason": "The student has limited time and skills but can gather data on AI finance resources"
     },
     "valid_json": true,
-    "latency_ms": 29168,
+    "latency_ms": 22611,
     "ids_real": true,
     "cost": 0.0
    },
@@ -874,7 +1620,7 @@
      "reason": "The idea is a repository of financial data and models, which poses low risk as it does not involve scraping or using forbidden APIs."
     },
     "valid_json": true,
-    "latency_ms": 30799,
+    "latency_ms": 23815,
     "ids_real": true,
     "cost": 0.0
    },
@@ -892,14 +1638,14 @@
      "reason": "The evidence shows existing AI finance datasets and resources, indicating the student will learn about new financial AI tools and data sources."
     },
     "valid_json": true,
-    "latency_ms": 30209,
+    "latency_ms": 22482,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_195ae3a8f8:demand_pain",
     "dimension": "demand_pain",
-    "target": 4.0,
+    "target": 3.0,
     "pred": {
      "score": 3.0,
      "confidence": 0.6,
@@ -909,7 +1655,7 @@
      "reason": "Several independent mentions over the last year indicate people pay for or hack together paid ad solutions"
     },
     "valid_json": true,
-    "latency_ms": 24296,
+    "latency_ms": 17208,
     "ids_real": true,
     "cost": 0.0
    },
@@ -926,7 +1672,7 @@
      "reason": "Several existing paid ad management tools exist, indicating some competition but not a crowded market."
     },
     "valid_json": true,
-    "latency_ms": 24365,
+    "latency_ms": 17116,
     "ids_real": true,
     "cost": 0.0
    },
@@ -944,7 +1690,7 @@
      "reason": "The idea is a team of AI agents for paid ads on multiple platforms, which is different from existing products but not highly unique."
     },
     "valid_json": true,
-    "latency_ms": 26308,
+    "latency_ms": 20410,
     "ids_real": true,
     "cost": 0.0
    },
@@ -961,7 +1707,7 @@
      "reason": "The idea involves managing paid ads across multiple platforms, which requires knowledge of ad platform APIs and campaign optimization, skills that the student does not possess."
     },
     "valid_json": true,
-    "latency_ms": 26610,
+    "latency_ms": 17957,
     "ids_real": true,
     "cost": 0.0
    },
@@ -978,7 +1724,7 @@
      "reason": "The idea involves managing paid ads on multiple platforms, which poses some real risks related to data privacy and platform policies."
     },
     "valid_json": true,
-    "latency_ms": 24800,
+    "latency_ms": 17854,
     "ids_real": true,
     "cost": 0.0
    },
@@ -995,7 +1741,7 @@
      "reason": "The evidence shows the student will learn new skills in managing paid ads and AI agent management, which are relevant to their goal of building a startup."
     },
     "valid_json": true,
-    "latency_ms": 25748,
+    "latency_ms": 22943,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1013,14 +1759,14 @@
      "reason": "Several independent mentions of coding agent limitations in creating animations and motion design, indicating real friction."
     },
     "valid_json": true,
-    "latency_ms": 26181,
+    "latency_ms": 26704,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_1bf8cfefa8:competition",
     "dimension": "competition",
-    "target": 3.0,
+    "target": 2.5,
     "pred": {
      "score": 4.0,
      "confidence": 0.6,
@@ -1031,14 +1777,14 @@
      "reason": "Evidence shows existing tools like Rhebok and Agentmash, indicating a few solid competitors with small gaps."
     },
     "valid_json": true,
-    "latency_ms": 26115,
+    "latency_ms": 22446,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_1bf8cfefa8:differentiation",
     "dimension": "differentiation",
-    "target": 3.0,
+    "target": 2.0,
     "pred": {
      "score": 1.0,
      "confidence": 0.6,
@@ -1049,7 +1795,7 @@
      "reason": "The idea is similar to existing products for coding agent motion design, offering only a slightly different workflow."
     },
     "valid_json": true,
-    "latency_ms": 26561,
+    "latency_ms": 26740,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1066,7 +1812,7 @@
      "reason": "The idea requires creating animations and motion design with coding agent tools, which are beyond the student's Java skills and limited time."
     },
     "valid_json": true,
-    "latency_ms": 23794,
+    "latency_ms": 22451,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1083,7 +1829,7 @@
      "reason": "The idea is simple and does not appear to involve any illegal or clearly harmful activities."
     },
     "valid_json": true,
-    "latency_ms": 23053,
+    "latency_ms": 22569,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1101,14 +1847,14 @@
      "reason": "The evidence shows existing tools like Rhebok and Tscaps that are similar to Clayzo, indicating limited new learning."
     },
     "valid_json": true,
-    "latency_ms": 26465,
+    "latency_ms": 27810,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_92386c8bf0:demand_pain",
     "dimension": "demand_pain",
-    "target": 5.0,
+    "target": 3.0,
     "pred": {
      "score": 0.0,
      "confidence": 0.3,
@@ -1119,14 +1865,14 @@
      "reason": "rakazo and dusk bot mention open-source alternatives but no indication of strong repeated pain"
     },
     "valid_json": true,
-    "latency_ms": 29119,
+    "latency_ms": 21441,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_92386c8bf0:competition",
     "dimension": "competition",
-    "target": 2.0,
+    "target": 1.0,
     "pred": {
      "score": 2.0,
      "confidence": 0.6,
@@ -1137,7 +1883,7 @@
      "reason": "Several existing open-source alternatives indicate a crowded market with only small gaps"
     },
     "valid_json": true,
-    "latency_ms": 34541,
+    "latency_ms": 21090,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1152,7 +1898,7 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 17223,
+    "latency_ms": 17511,
     "ids_real": false,
     "cost": 0.0
    },
@@ -1170,14 +1916,14 @@
      "reason": "The idea involves building an open-source alternative to existing AI team alternatives, which is beyond the student\u2019s current skill set and time constraints."
     },
     "valid_json": true,
-    "latency_ms": 23717,
+    "latency_ms": 36953,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_92386c8bf0:risk",
     "dimension": "risk",
-    "target": 5.0,
+    "target": 3.0,
     "pred": {
      "score": 2.0,
      "confidence": 0.6,
@@ -1188,7 +1934,7 @@
      "reason": "The idea involves using existing models and APIs without creating new ones or breaking any terms of service, indicating manageable risks."
     },
     "valid_json": true,
-    "latency_ms": 23723,
+    "latency_ms": 32779,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1206,7 +1952,7 @@
      "reason": "The evidence shows existing open-source alternatives with similar functionality, indicating limited new learning beyond configuration."
     },
     "valid_json": true,
-    "latency_ms": 22168,
+    "latency_ms": 35582,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1221,7 +1967,7 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 16082,
+    "latency_ms": 23127,
     "ids_real": false,
     "cost": 0.0
    },
@@ -1236,14 +1982,14 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 16486,
+    "latency_ms": 18237,
     "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_8bfe4c91a1:differentiation",
     "dimension": "differentiation",
-    "target": 5.0,
+    "target": 0.0,
     "pred": {
      "score": 0.0,
      "confidence": 0.0,
@@ -1251,14 +1997,14 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 15313,
+    "latency_ms": 15193,
     "ids_real": false,
     "cost": 0.0
    },
    {
     "id": "ft_card_8bfe4c91a1:feasibility",
     "dimension": "feasibility",
-    "target": 4.0,
+    "target": 3.0,
     "pred": {
      "score": 2.0,
      "confidence": 0.6,
@@ -1269,14 +2015,14 @@
      "reason": "The student has limited time and skills (only Python and React) but the idea requires complex platform development that goes beyond their capabilities."
     },
     "valid_json": true,
-    "latency_ms": 20625,
+    "latency_ms": 29402,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_8bfe4c91a1:risk",
     "dimension": "risk",
-    "target": 5.0,
+    "target": 2.5,
     "pred": {
      "score": 2.0,
      "confidence": 0.6,
@@ -1287,7 +2033,7 @@
      "reason": "The idea involves building a platform for crowdfunding forest restoration, which may raise legal and ethical concerns related to environmental protection."
     },
     "valid_json": true,
-    "latency_ms": 20390,
+    "latency_ms": 22923,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1305,7 +2051,7 @@
      "reason": "The student has limited experience with platform development and only mentions Python and React, indicating shallow learning."
     },
     "valid_json": true,
-    "latency_ms": 20461,
+    "latency_ms": 22543,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1323,14 +2069,14 @@
      "reason": "Several mentions of ViewChat and Sugabots indicate a small number of people with this problem, mostly in passing."
     },
     "valid_json": true,
-    "latency_ms": 19398,
+    "latency_ms": 20491,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_aac1b8eff1:competition",
     "dimension": "competition",
-    "target": 5.0,
+    "target": 0.0,
     "pred": {
      "score": 2.0,
      "confidence": 0.7,
@@ -1341,14 +2087,14 @@
      "reason": "Several existing products offer similar agentic conversational storefronts, indicating a crowded market with only small gaps."
     },
     "valid_json": true,
-    "latency_ms": 19205,
+    "latency_ms": 19050,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_aac1b8eff1:differentiation",
     "dimension": "differentiation",
-    "target": 5.0,
+    "target": 0.0,
     "pred": {
      "score": 2.0,
      "confidence": 0.7,
@@ -1359,7 +2105,7 @@
      "reason": "The idea is similar to existing products like ViewChat and Sugabots, offering a standard agentic conversational storefront with no unique features."
     },
     "valid_json": true,
-    "latency_ms": 20468,
+    "latency_ms": 21784,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1377,14 +2123,14 @@
      "reason": "The idea requires complex AI agent management and orchestration tools that are beyond the student\u2019s current skill set and available time."
     },
     "valid_json": true,
-    "latency_ms": 20189,
+    "latency_ms": 26755,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_aac1b8eff1:risk",
     "dimension": "risk",
-    "target": 5.0,
+    "target": 3.5,
     "pred": {
      "score": 2.0,
      "confidence": 0.7,
@@ -1394,7 +2140,7 @@
      "reason": "Neura HQ appears to be a simple storefront that uses real AI agents, which poses some legal and ethical risks related to agent accountability."
     },
     "valid_json": true,
-    "latency_ms": 18498,
+    "latency_ms": 27160,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1411,7 +2157,7 @@
      "reason": "Building ViewChat requires learning about AI agent management and monitoring, which is new to the student's portfolio"
     },
     "valid_json": true,
-    "latency_ms": 18168,
+    "latency_ms": 23367,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1428,14 +2174,14 @@
      "reason": "no sign of a real problem or repeated pain"
     },
     "valid_json": true,
-    "latency_ms": 19596,
+    "latency_ms": 26642,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_fcaf4b40dd:competition",
     "dimension": "competition",
-    "target": 1.0,
+    "target": 2.0,
     "pred": {
      "score": 4.0,
      "confidence": 0.6,
@@ -1445,7 +2191,7 @@
      "reason": "Evidence shows existing tools like Voker and Propolis, indicating a few solid competitors with small gaps."
     },
     "valid_json": true,
-    "latency_ms": 19973,
+    "latency_ms": 19743,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1462,7 +2208,7 @@
      "reason": "The evidence shows existing tools for QA agents, indicating no clear difference."
     },
     "valid_json": true,
-    "latency_ms": 19289,
+    "latency_ms": 17494,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1479,14 +2225,14 @@
      "reason": "student has no coding skills and limited time, making development impossible"
     },
     "valid_json": true,
-    "latency_ms": 19928,
+    "latency_ms": 17500,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_fcaf4b40dd:risk",
     "dimension": "risk",
-    "target": 2.0,
+    "target": 4.0,
     "pred": {
      "score": 4.0,
      "confidence": 0.6,
@@ -1496,14 +2242,14 @@
      "reason": "The evidence shows existing tools for customer feedback and testing, indicating low risk of legal or ethical issues."
     },
     "valid_json": true,
-    "latency_ms": 19602,
+    "latency_ms": 18320,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_fcaf4b40dd:learning",
     "dimension": "learning",
-    "target": 5.0,
+    "target": 4.0,
     "pred": {
      "score": 0.0,
      "confidence": 0.3,
@@ -1513,7 +2259,7 @@
      "reason": "no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 18266,
+    "latency_ms": 16385,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1531,7 +2277,7 @@
      "reason": "Several independent mentions of open-source alternatives to Proton Calendar indicate weak demand."
     },
     "valid_json": true,
-    "latency_ms": 22562,
+    "latency_ms": 19586,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1549,14 +2295,14 @@
      "reason": "Several existing self-hosted calendar APIs indicate a crowded market with only small gaps"
     },
     "valid_json": true,
-    "latency_ms": 21403,
+    "latency_ms": 19797,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_288f161155:differentiation",
     "dimension": "differentiation",
-    "target": 5.0,
+    "target": 0.0,
     "pred": {
      "score": 2.0,
      "confidence": 0.6,
@@ -1567,14 +2313,14 @@
      "reason": "The idea is a simple read-only API for Proton Calendar that competitors already offer, with only small differences in language and topic."
     },
     "valid_json": true,
-    "latency_ms": 22101,
+    "latency_ms": 20325,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_288f161155:feasibility",
     "dimension": "feasibility",
-    "target": 4.0,
+    "target": 2.5,
     "pred": {
      "score": 2.0,
      "confidence": 0.6,
@@ -1585,14 +2331,14 @@
      "reason": "The idea requires parsing and exposing events from a shared calendar API, which is beyond the student\u2019s skills and time constraints."
     },
     "valid_json": true,
-    "latency_ms": 23448,
+    "latency_ms": 20662,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_288f161155:risk",
     "dimension": "risk",
-    "target": 5.0,
+    "target": 3.0,
     "pred": {
      "score": 2.0,
      "confidence": 0.7,
@@ -1603,7 +2349,7 @@
      "reason": "The idea involves scraping and parsing data from Proton Calendar, which appears to be a real platform with known risks related to personal data."
     },
     "valid_json": true,
-    "latency_ms": 22466,
+    "latency_ms": 21173,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1620,7 +2366,7 @@
      "reason": "The evidence shows existing self-hosted APIs for similar tools, indicating limited new learning beyond configuration."
     },
     "valid_json": true,
-    "latency_ms": 20272,
+    "latency_ms": 18753,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1638,7 +2384,7 @@
      "reason": "Several independent mentions of shared memory AI team tools with varying degrees of pain"
     },
     "valid_json": true,
-    "latency_ms": 21187,
+    "latency_ms": 18638,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1656,14 +2402,14 @@
      "reason": "Multiple existing AI team collaboration tools indicate a crowded market with only small gaps"
     },
     "valid_json": true,
-    "latency_ms": 20357,
+    "latency_ms": 18605,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_4344b07555:differentiation",
     "dimension": "differentiation",
-    "target": 3.0,
+    "target": 1.5,
     "pred": {
      "score": 2.5,
      "confidence": 0.6,
@@ -1674,7 +2420,7 @@
      "reason": "The idea is a simple memory layer for AI agents that is not novel or different from existing products."
     },
     "valid_json": true,
-    "latency_ms": 20935,
+    "latency_ms": 19826,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1692,14 +2438,14 @@
      "reason": "The idea requires complex AI team setup and shared memory, which is beyond the student\u2019s Java skills and limited time."
     },
     "valid_json": true,
-    "latency_ms": 22361,
+    "latency_ms": 19898,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_4344b07555:risk",
     "dimension": "risk",
-    "target": 5.0,
+    "target": 3.5,
     "pred": {
      "score": 2.5,
      "confidence": 0.6,
@@ -1710,7 +2456,7 @@
      "reason": "The idea involves building an AI team with shared memory, which may raise legal and ethical concerns related to data privacy and model interoperability."
     },
     "valid_json": true,
-    "latency_ms": 21810,
+    "latency_ms": 19573,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1728,14 +2474,14 @@
      "reason": "The evidence shows existing AI team tools and memory solutions, indicating limited new learning beyond configuration."
     },
     "valid_json": true,
-    "latency_ms": 20712,
+    "latency_ms": 19561,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_d89a552e46:demand_pain",
     "dimension": "demand_pain",
-    "target": 4.0,
+    "target": 3.0,
     "pred": {
      "score": 0.0,
      "confidence": 0.3,
@@ -1745,7 +2491,7 @@
      "reason": "no sign of anyone having this problem"
     },
     "valid_json": true,
-    "latency_ms": 19161,
+    "latency_ms": 17621,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1762,14 +2508,14 @@
      "reason": "no evidence of existing competitors"
     },
     "valid_json": true,
-    "latency_ms": 25108,
+    "latency_ms": 17242,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_d89a552e46:differentiation",
     "dimension": "differentiation",
-    "target": 2.5,
+    "target": 2.0,
     "pred": {
      "score": 0.0,
      "confidence": 0.3,
@@ -1779,7 +2525,7 @@
      "reason": "The idea is identical to existing products in the evidence, offering nothing new or different."
     },
     "valid_json": true,
-    "latency_ms": 21833,
+    "latency_ms": 17339,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1797,7 +2543,7 @@
      "reason": "The student has limited Python and React skills, making building a video animation tool with AI captions highly unlikely."
     },
     "valid_json": true,
-    "latency_ms": 22995,
+    "latency_ms": 20640,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1814,7 +2560,7 @@
      "reason": "idea appears to be a free video clipper with no indication of legal or ethical concerns"
     },
     "valid_json": true,
-    "latency_ms": 19921,
+    "latency_ms": 17688,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1832,7 +2578,7 @@
      "reason": "Building AutoCaptions will require learning new tools and techniques for video analysis and AI-driven caption generation, which are not skills the student already possesses."
     },
     "valid_json": true,
-    "latency_ms": 22576,
+    "latency_ms": 20662,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1850,7 +2596,7 @@
      "reason": "Multiple recent posts indicate existing tools for time tracking and invoicing with limited evidence of alternatives"
     },
     "valid_json": true,
-    "latency_ms": 21146,
+    "latency_ms": 19608,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1867,7 +2613,7 @@
      "reason": "Several existing time tracking tools exist, indicating some room for a new product."
     },
     "valid_json": true,
-    "latency_ms": 19645,
+    "latency_ms": 17732,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1885,7 +2631,7 @@
      "reason": "The idea is a free and open-source time tracking tool with no account, which is different from existing products."
     },
     "valid_json": true,
-    "latency_ms": 22530,
+    "latency_ms": 22031,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1903,7 +2649,7 @@
      "reason": "The student has limited TypeScript and SQL skills but can build a basic time tracking system with available tools"
     },
     "valid_json": true,
-    "latency_ms": 24674,
+    "latency_ms": 19269,
     "ids_real": true,
     "cost": 0.0
    },
@@ -1921,14 +2667,14 @@
      "reason": "The idea involves open-source time tracking and invoicing tools that are free and available on GitHub, indicating low legal and ethical risk."
     },
     "valid_json": true,
-    "latency_ms": 23865,
+    "latency_ms": 21240,
     "ids_real": true,
     "cost": 0.0
    },
    {
     "id": "ft_card_3ba4c20f1d:learning",
     "dimension": "learning",
-    "target": 3.5,
+    "target": 3.0,
     "pred": {
      "score": 4.0,
      "confidence": 0.7,
@@ -1939,7 +2685,7 @@
      "reason": "The evidence shows existing time tracking and invoicing tools that the student can build on top of, indicating some new skills but limited depth."
     },
     "valid_json": true,
-    "latency_ms": 24545,
+    "latency_ms": 20045,
     "ids_real": true,
     "cost": 0.0
    }
@@ -1956,43 +2702,43 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 1021,
+    "latency_ms": 1087,
     "ids_real": false,
-    "cost": 0.0001905
+    "cost": 0.0001941
    },
    {
     "id": "ft_card_311b2bb999:competition",
     "dimension": "competition",
-    "target": 2.0,
+    "target": 3.0,
     "pred": {
-     "score": 4.0,
+     "score": 5.0,
      "confidence": 0.8,
      "evidence_ids": [
       "card_2f94eeec48#c0"
      ],
-     "reason": "existing financial data APIs exist but none map returns by geographic location, leaving few weak competitors"
+     "reason": "evidence shows generic financial data APIs but no product mapping returns by geographic location, indicating no real competitor"
     },
     "valid_json": true,
-    "latency_ms": 1031,
+    "latency_ms": 688,
     "ids_real": true,
-    "cost": 0.00023864999999999997
+    "cost": 0.00024405
    },
    {
     "id": "ft_card_311b2bb999:differentiation",
     "dimension": "differentiation",
-    "target": 5.0,
+    "target": 3.5,
     "pred": {
      "score": 5.0,
-     "confidence": 0.9,
+     "confidence": 0.8,
      "evidence_ids": [
       "card_2f94eeec48#c0"
      ],
-     "reason": "existing evidence shows generic stock data APIs, none map returns by geographic location, making the idea a new approach"
+     "reason": "No existing product in evidence maps stock returns by geographic location, making the idea a novel segment"
     },
     "valid_json": true,
-    "latency_ms": 696,
+    "latency_ms": 1139,
     "ids_real": true,
-    "cost": 0.00024839999999999997
+    "cost": 0.0002676
    },
    {
     "id": "ft_card_311b2bb999:feasibility",
@@ -2000,75 +2746,76 @@
     "target": 4.0,
     "pred": {
      "score": 4.0,
-     "confidence": 0.9,
+     "confidence": 0.8,
      "evidence_ids": [
       "card_2f94eeec48#c0"
      ],
-     "reason": "Available APIs provide needed data and the student's skills match the implementation effort"
+     "reason": "Existing financial data APIs match their TS/SQL skills, making a working version comfortable within time"
     },
     "valid_json": true,
-    "latency_ms": 1031,
+    "latency_ms": 610,
     "ids_real": true,
-    "cost": 0.00022260000000000002
+    "cost": 0.00022319999999999998
    },
    {
     "id": "ft_card_311b2bb999:risk",
     "dimension": "risk",
-    "target": 5.0,
+    "target": 4.0,
     "pred": {
-     "score": 4.0,
+     "score": 2.5,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "Mapping stock returns by location poses minimal legal/ethical issues, mainly standard product risks"
+     "reason": "Mapping stock returns by location involves personal data and potential financial advice risks, requiring careful handling but not outright illegal"
     },
     "valid_json": true,
-    "latency_ms": 818,
+    "latency_ms": 613,
     "ids_real": false,
-    "cost": 0.00019634999999999998
+    "cost": 0.00022155
    },
    {
     "id": "ft_card_311b2bb999:learning",
     "dimension": "learning",
     "target": 3.0,
     "pred": {
-     "score": 3.0,
-     "confidence": 0.6,
+     "score": 0.0,
+     "confidence": 0.0,
      "evidence_ids": [],
-     "reason": "Building a location\u2011based stock return map will require new data handling, geospatial mapping, and API integration skills beyond the student's current TypeScript, SQL, and design experience"
+     "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 1030,
+    "latency_ms": 411,
     "ids_real": false,
-    "cost": 0.00026744999999999997
+    "cost": 0.00019125
    },
    {
     "id": "ft_card_dbad18c92b:demand_pain",
     "dimension": "demand_pain",
-    "target": 4.0,
+    "target": 3.0,
     "pred": {
      "score": 4.0,
-     "confidence": 0.7,
+     "confidence": 0.8,
      "evidence_ids": [
       "card_33cef784ad#c0",
       "card_d6c1b7c10e#c0",
       "card_e159facd6c#c0",
       "card_8927d6ad82#c0",
-      "card_a0c4ad7f43#c0"
+      "card_a0c4ad7f43#c0",
+      "card_df2033f6b4#c0"
      ],
-     "reason": "multiple recent GitHub projects show strong interest and friction in AI finance data resources"
+     "reason": "multiple recent GitHub projects show strong interest in AI finance datasets and tools"
     },
     "valid_json": true,
-    "latency_ms": 656,
+    "latency_ms": 876,
     "ids_real": true,
-    "cost": 0.00025065
+    "cost": 0.00024525
    },
    {
     "id": "ft_card_dbad18c92b:competition",
     "dimension": "competition",
-    "target": 2.0,
+    "target": 1.5,
     "pred": {
      "score": 2.0,
-     "confidence": 0.8,
+     "confidence": 0.7,
      "evidence_ids": [
       "card_33cef784ad#c0",
       "card_d6c1b7c10e#c0",
@@ -2080,27 +2827,26 @@
      "reason": "multiple existing AI\u2011finance repositories indicate a crowded market with only small gaps"
     },
     "valid_json": true,
-    "latency_ms": 1051,
+    "latency_ms": 552,
     "ids_real": true,
-    "cost": 0.0002646
+    "cost": 0.00026759999999999995
    },
    {
     "id": "ft_card_dbad18c92b:differentiation",
     "dimension": "differentiation",
-    "target": 0.0,
+    "target": 1.0,
     "pred": {
      "score": 3.0,
-     "confidence": 0.8,
+     "confidence": 0.7,
      "evidence_ids": [
-      "card_33cef784ad#c0",
-      "card_e159facd6c#c0"
+      "card_33cef784ad#c0"
      ],
      "reason": "the idea is a curated list of resources, unlike the tool-focused repositories in the evidence, providing a clear segment difference"
     },
     "valid_json": true,
-    "latency_ms": 1439,
+    "latency_ms": 763,
     "ids_real": true,
-    "cost": 0.00026835
+    "cost": 0.00028754999999999997
    },
    {
     "id": "ft_card_dbad18c92b:feasibility",
@@ -2110,10 +2856,10 @@
      "score": 4.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "With only 18 hours and HTML skills, compiling an awesome-list is comfortably achievable"
+     "reason": "With only HTML skills, the student can compile a curated list repository within 18 hours, making it comfortably achievable."
     },
     "valid_json": true,
-    "latency_ms": 692,
+    "latency_ms": 802,
     "ids_real": false,
     "cost": 0.00021195
    },
@@ -2125,12 +2871,12 @@
      "score": 5.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "The project is a curated list of public datasets and papers, posing essentially no legal, ethical, or platform risks"
+     "reason": "The project is a curated list of public resources, posing essentially no legal, ethical or platform risk."
     },
     "valid_json": true,
-    "latency_ms": 828,
+    "latency_ms": 493,
     "ids_real": false,
-    "cost": 0.0001989
+    "cost": 0.0001971
    },
    {
     "id": "ft_card_dbad18c92b:learning",
@@ -2143,14 +2889,14 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 873,
+    "latency_ms": 390,
     "ids_real": false,
-    "cost": 0.00021179999999999997
+    "cost": 0.00021119999999999998
    },
    {
     "id": "ft_card_195ae3a8f8:demand_pain",
     "dimension": "demand_pain",
-    "target": 4.0,
+    "target": 3.0,
     "pred": {
      "score": 0.0,
      "confidence": 0.0,
@@ -2158,9 +2904,9 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 810,
+    "latency_ms": 543,
     "ids_real": false,
-    "cost": 0.00018855
+    "cost": 0.00021375
    },
    {
     "id": "ft_card_195ae3a8f8:competition",
@@ -2173,10 +2919,10 @@
       "card_3b67dda3bf#c0",
       "card_8be73987f2#c0"
      ],
-     "reason": "Evidence shows existing AI ad management platforms, indicating several solid competitors and limited gaps"
+     "reason": "evidence shows existing AI ad management platforms, indicating several solid competitors"
     },
     "valid_json": true,
-    "latency_ms": 531,
+    "latency_ms": 574,
     "ids_real": true,
     "cost": 0.0002217
    },
@@ -2191,42 +2937,44 @@
       "card_3b67dda3bf#c0",
       "card_8be73987f2#c0"
      ],
-     "reason": "Adside is similar to existing AI ad management tools like Maxma and Synter Canvas, offering only minor added features such as optional human expert management."
+     "reason": "Adside is similar to existing AI ad management tools like Maxma and Synter Canvas, offering only modest feature variations such as optional human expert management."
     },
     "valid_json": true,
-    "latency_ms": 701,
+    "latency_ms": 1046,
     "ids_real": true,
-    "cost": 0.00022725
+    "cost": 0.00025125
    },
    {
     "id": "ft_card_195ae3a8f8:feasibility",
     "dimension": "feasibility",
     "target": 2.0,
     "pred": {
-     "score": 3.0,
+     "score": 1.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "With 320 hours, a team of three and skills in TypeScript, SQL and design, building a basic AI\u2011agent system for ad management is achievable though it includes some hard parts like API integration and LLM handling."
+     "reason": "Student lacks AI/ML expertise and required ad platform integrations, making core parts far beyond their skills"
     },
     "valid_json": true,
-    "latency_ms": 574,
+    "latency_ms": 877,
     "ids_real": false,
-    "cost": 0.00022244999999999999
+    "cost": 0.00020264999999999997
    },
    {
     "id": "ft_card_195ae3a8f8:risk",
     "dimension": "risk",
     "target": 2.0,
     "pred": {
-     "score": 2.5,
-     "confidence": 0.6,
-     "evidence_ids": [],
-     "reason": "Managing paid ads involves platform terms of service and financial liability, presenting real but manageable risks"
+     "score": 3.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_8be73987f2#c0"
+     ],
+     "reason": "Existing AI ad agents cite safety gates, indicating manageable but present platform/legal risks"
     },
     "valid_json": true,
-    "latency_ms": 567,
-    "ids_real": false,
-    "cost": 0.00021239999999999999
+    "latency_ms": 429,
+    "ids_real": true,
+    "cost": 0.0001902
    },
    {
     "id": "ft_card_195ae3a8f8:learning",
@@ -2236,12 +2984,12 @@
      "score": 3.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "building AI ad\u2011agent system will require several new, goal\u2011relevant skills beyond the student\u2019s current TypeScript, SQL, and design expertise"
+     "reason": "building AI ad agents will require learning multiple new skills (AI integration, ad platform APIs, deployment) beyond current TypeScript/SQL knowledge"
     },
     "valid_json": true,
-    "latency_ms": 497,
+    "latency_ms": 553,
     "ids_real": false,
-    "cost": 0.0002055
+    "cost": 0.00022289999999999997
    },
    {
     "id": "ft_card_1bf8cfefa8:demand_pain",
@@ -2254,43 +3002,43 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 816,
+    "latency_ms": 793,
     "ids_real": false,
     "cost": 0.00019109999999999998
    },
    {
     "id": "ft_card_1bf8cfefa8:competition",
     "dimension": "competition",
-    "target": 3.0,
+    "target": 2.5,
     "pred": {
-     "score": 2.0,
-     "confidence": 0.7,
-     "evidence_ids": [
-      "card_989b5daffa#c2"
-     ],
-     "reason": "evidence mentions existing tools like Remotion and Hyperframes indicating several solid competitors, leaving only small gaps"
-    },
-    "valid_json": true,
-    "latency_ms": 571,
-    "ids_real": true,
-    "cost": 0.00023205
-   },
-   {
-    "id": "ft_card_1bf8cfefa8:differentiation",
-    "dimension": "differentiation",
-    "target": 3.0,
-    "pred": {
-     "score": 1.0,
+     "score": 2.5,
      "confidence": 0.8,
      "evidence_ids": [
       "card_989b5daffa#c2"
      ],
-     "reason": "Clayzo offers animation generation similar to existing tools like Remotion/Hyperframes, showing only minor cosmetic differences"
+     "reason": "evidence cites existing tools like Remotion and Hyperframes that already address animation generation, indicating several solid competitors with limited gaps"
     },
     "valid_json": true,
-    "latency_ms": 924,
+    "latency_ms": 491,
     "ids_real": true,
-    "cost": 0.00022260000000000002
+    "cost": 0.00024285
+   },
+   {
+    "id": "ft_card_1bf8cfefa8:differentiation",
+    "dimension": "differentiation",
+    "target": 2.0,
+    "pred": {
+     "score": 2.0,
+     "confidence": 0.6,
+     "evidence_ids": [
+      "card_989b5daffa#c2"
+     ],
+     "reason": "Clayzo targets coding agents for animation creation, similar to existing tools like Remotion/Hyperframes mentioned in the evidence, offering only a modest feature tweak."
+    },
+    "valid_json": true,
+    "latency_ms": 570,
+    "ids_real": true,
+    "cost": 0.00023219999999999998
    },
    {
     "id": "ft_card_1bf8cfefa8:feasibility",
@@ -2298,29 +3046,31 @@
     "target": 1.0,
     "pred": {
      "score": 1.0,
-     "confidence": 0.6,
-     "evidence_ids": [],
-     "reason": "Student only knows Java and limited time, making core web animation tooling beyond their skills"
+     "confidence": 0.7,
+     "evidence_ids": [
+      "card_989b5daffa#c2"
+     ],
+     "reason": "Student only knows Java, lacks web tech needed; limited time makes core parts unlikely"
     },
     "valid_json": true,
-    "latency_ms": 749,
-    "ids_real": false,
-    "cost": 0.00019679999999999999
+    "latency_ms": 463,
+    "ids_real": true,
+    "cost": 0.00023579999999999999
    },
    {
     "id": "ft_card_1bf8cfefa8:risk",
     "dimension": "risk",
     "target": 4.0,
     "pred": {
-     "score": 4.5,
+     "score": 5.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "The idea involves generating web animations with coding agents, posing only standard product risks and no apparent legal or ethical issues"
+     "reason": "The concept involves generating animations via code without handling personal data or violating platform terms, presenting essentially no legal, ethical, or platform risk."
     },
     "valid_json": true,
-    "latency_ms": 779,
+    "latency_ms": 401,
     "ids_real": false,
-    "cost": 0.00019334999999999998
+    "cost": 0.00019214999999999998
    },
    {
     "id": "ft_card_1bf8cfefa8:learning",
@@ -2333,33 +3083,36 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 407,
+    "latency_ms": 372,
     "ids_real": false,
     "cost": 0.00017444999999999998
    },
    {
     "id": "ft_card_92386c8bf0:demand_pain",
     "dimension": "demand_pain",
-    "target": 5.0,
+    "target": 3.0,
     "pred": {
      "score": 4.0,
-     "confidence": 0.9,
+     "confidence": 0.8,
      "evidence_ids": [
       "card_a0972d7c69#c0",
       "card_0339e4a52b#c0",
-      "card_e387ab8406#c0"
+      "card_e387ab8406#c0",
+      "card_6bb92529f3#c0",
+      "card_7102a645bc#c0",
+      "card_ca3a1fe767#c0"
      ],
-     "reason": "multiple recent posts on Product Hunt and GitHub show strong interest in open source Grok bot alternatives"
+     "reason": "multiple recent posts on Product Hunt and GitHub show strong interest in open-source Grok bot alternatives"
     },
     "valid_json": true,
-    "latency_ms": 798,
+    "latency_ms": 589,
     "ids_real": true,
-    "cost": 0.00022994999999999998
+    "cost": 0.00024735
    },
    {
     "id": "ft_card_92386c8bf0:competition",
     "dimension": "competition",
-    "target": 2.0,
+    "target": 1.0,
     "pred": {
      "score": 2.0,
      "confidence": 0.7,
@@ -2368,12 +3121,12 @@
       "card_0339e4a52b#c0",
       "card_e387ab8406#c0"
      ],
-     "reason": "multiple open-source Grok Bot alternatives exist, indicating a crowded market with only small gaps"
+     "reason": "multiple open-source Grok Bot alternatives exist, indicating several solid competitors and limited gaps"
     },
     "valid_json": true,
-    "latency_ms": 642,
+    "latency_ms": 882,
     "ids_real": true,
-    "cost": 0.0002235
+    "cost": 0.00022769999999999998
    },
    {
     "id": "ft_card_92386c8bf0:differentiation",
@@ -2381,16 +3134,16 @@
     "target": 1.0,
     "pred": {
      "score": 1.0,
-     "confidence": 0.8,
+     "confidence": 0.7,
      "evidence_ids": [
       "card_a0972d7c69#c0"
      ],
-     "reason": "Idea is essentially another open source Grok bot alternative similar to listed products, offering no clear distinctive features"
+     "reason": "Idea is essentially another open\u2011source Grok bot alternative similar to existing products, offering no clear distinctive features."
     },
     "valid_json": true,
-    "latency_ms": 746,
+    "latency_ms": 540,
     "ids_real": true,
-    "cost": 0.00021525
+    "cost": 0.00023444999999999998
    },
    {
     "id": "ft_card_92386c8bf0:feasibility",
@@ -2400,42 +3153,42 @@
      "score": 1.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "Student lacks required skills and time for a TypeScript AI bot project"
+     "reason": "Student lacks required skills and time to build a TypeScript AI bot system"
     },
     "valid_json": true,
-    "latency_ms": 853,
+    "latency_ms": 396,
     "ids_real": false,
-    "cost": 0.00019845
+    "cost": 0.00019784999999999998
    },
    {
     "id": "ft_card_92386c8bf0:risk",
     "dimension": "risk",
-    "target": 5.0,
+    "target": 3.0,
     "pred": {
      "score": 4.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "Uses personal APIs on user\u2019s own hardware with standard consent, presenting low but non\u2011zero legal/ethical risk"
+     "reason": "Open\u2011source self\u2011hosted bot using user\u2011provided APIs poses only ordinary product risks"
     },
     "valid_json": true,
-    "latency_ms": 1224,
+    "latency_ms": 463,
     "ids_real": false,
-    "cost": 0.0002016
+    "cost": 0.0002304
    },
    {
     "id": "ft_card_92386c8bf0:learning",
     "dimension": "learning",
     "target": 2.0,
     "pred": {
-     "score": 4.0,
-     "confidence": 0.6,
+     "score": 0.0,
+     "confidence": 0.0,
      "evidence_ids": [],
-     "reason": "building a TypeScript AI agent platform introduces many new, portfolio-relevant skills beyond the student's current HTML knowledge"
+     "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 1016,
+    "latency_ms": 724,
     "ids_real": false,
-    "cost": 0.0002025
+    "cost": 0.0001929
    },
    {
     "id": "ft_card_8bfe4c91a1:demand_pain",
@@ -2448,9 +3201,9 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 384,
+    "latency_ms": 761,
     "ids_real": false,
-    "cost": 0.0001824
+    "cost": 0.00018
    },
    {
     "id": "ft_card_8bfe4c91a1:competition",
@@ -2463,14 +3216,14 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 1094,
+    "latency_ms": 350,
     "ids_real": false,
-    "cost": 0.00017894999999999999
+    "cost": 0.00017714999999999997
    },
    {
     "id": "ft_card_8bfe4c91a1:differentiation",
     "dimension": "differentiation",
-    "target": 5.0,
+    "target": 0.0,
     "pred": {
      "score": 0.0,
      "confidence": 0.0,
@@ -2478,14 +3231,14 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 499,
+    "latency_ms": 864,
     "ids_real": false,
-    "cost": 0.0002121
+    "cost": 0.0002043
    },
    {
     "id": "ft_card_8bfe4c91a1:feasibility",
     "dimension": "feasibility",
-    "target": 4.0,
+    "target": 3.0,
     "pred": {
      "score": 4.0,
      "confidence": 0.6,
@@ -2493,24 +3246,24 @@
      "reason": "With 120 hours, Python/React skills, and a small team, building a basic crowdfunding platform is comfortably achievable using known web tools"
     },
     "valid_json": true,
-    "latency_ms": 757,
+    "latency_ms": 410,
     "ids_real": false,
-    "cost": 0.00019590000000000002
+    "cost": 0.0001965
    },
    {
     "id": "ft_card_8bfe4c91a1:risk",
     "dimension": "risk",
-    "target": 5.0,
+    "target": 2.5,
     "pred": {
      "score": 4.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "Crowdfunding environmental projects poses minimal legal/ethical risk, mainly standard financial compliance"
+     "reason": "Crowdfunding environmental projects poses low legal/ethical risk, mainly standard product risks"
     },
     "valid_json": true,
-    "latency_ms": 477,
+    "latency_ms": 422,
     "ids_real": false,
-    "cost": 0.00018945
+    "cost": 0.00018524999999999998
    },
    {
     "id": "ft_card_8bfe4c91a1:learning",
@@ -2520,12 +3273,12 @@
      "score": 4.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "The project requires building a full\u2011stack crowdfunding platform, which will teach several new, goal\u2011relevant skills (APIs, data handling, testing, deployment) beyond the student's existing Python/React knowledge"
+     "reason": "The project requires building a full\u2011stack crowdfunding platform, which will teach several new, portfolio\u2011relevant skills (APIs, data handling, testing, deployment) beyond the student's existing Python/React knowledge"
     },
     "valid_json": true,
-    "latency_ms": 1640,
+    "latency_ms": 494,
     "ids_real": false,
-    "cost": 0.00020714999999999997
+    "cost": 0.00020775
    },
    {
     "id": "ft_card_aac1b8eff1:demand_pain",
@@ -2538,14 +3291,14 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 386,
+    "latency_ms": 358,
     "ids_real": false,
     "cost": 0.00016994999999999998
    },
    {
     "id": "ft_card_aac1b8eff1:competition",
     "dimension": "competition",
-    "target": 5.0,
+    "target": 0.0,
     "pred": {
      "score": 0.0,
      "confidence": 0.0,
@@ -2553,24 +3306,26 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 1300,
+    "latency_ms": 482,
     "ids_real": false,
-    "cost": 0.00020730000000000002
+    "cost": 0.00020130000000000001
    },
    {
     "id": "ft_card_aac1b8eff1:differentiation",
     "dimension": "differentiation",
-    "target": 5.0,
+    "target": 0.0,
     "pred": {
-     "score": 0.0,
-     "confidence": 0.0,
-     "evidence_ids": [],
-     "reason": "abstained: no supporting evidence"
+     "score": 5.0,
+     "confidence": 0.8,
+     "evidence_ids": [
+      "card_17725f596b#c0"
+     ],
+     "reason": "Neura HQ targets a brand conversational storefront, a segment not covered by the generic agent platforms in the evidence"
     },
     "valid_json": true,
-    "latency_ms": 789,
-    "ids_real": false,
-    "cost": 0.00018285
+    "latency_ms": 485,
+    "ids_real": true,
+    "cost": 0.00023325
    },
    {
     "id": "ft_card_aac1b8eff1:feasibility",
@@ -2580,27 +3335,27 @@
      "score": 2.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "Project scope exceeds student\u2019s limited time and skills, but a reduced version could be possible"
+     "reason": "Given limited time (120h) and only python/react skills, building a full agentic storefront is only possible with a reduced scope"
     },
     "valid_json": true,
-    "latency_ms": 634,
+    "latency_ms": 470,
     "ids_real": false,
-    "cost": 0.00018884999999999998
+    "cost": 0.00019305
    },
    {
     "id": "ft_card_aac1b8eff1:risk",
     "dimension": "risk",
-    "target": 5.0,
+    "target": 3.5,
     "pred": {
      "score": 3.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "The idea involves handling consumer interactions and personal data, presenting manageable privacy risks requiring standard safeguards"
+     "reason": "The idea involves handling consumer interactions and personal data, presenting manageable privacy and compliance risks requiring standard safeguards"
     },
     "valid_json": true,
-    "latency_ms": 941,
+    "latency_ms": 1062,
     "ids_real": false,
-    "cost": 0.00019979999999999998
+    "cost": 0.00019439999999999998
    },
    {
     "id": "ft_card_aac1b8eff1:learning",
@@ -2613,45 +3368,46 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 566,
+    "latency_ms": 345,
     "ids_real": false,
-    "cost": 0.00015629999999999998
+    "cost": 0.0001575
    },
    {
     "id": "ft_card_fcaf4b40dd:demand_pain",
     "dimension": "demand_pain",
     "target": 2.0,
     "pred": {
-     "score": 2.0,
-     "confidence": 0.7,
+     "score": 4.0,
+     "confidence": 0.8,
      "evidence_ids": [
       "card_be8bac93a4#c0",
-      "card_dd909baf4f#c1"
+      "card_dd909baf4f#c1",
+      "card_1ca3a70c41#c2"
      ],
-     "reason": "Few mentions of autonomous QA agents indicate some friction but limited widespread demand"
+     "reason": "Multiple recent Hacker News posts discuss autonomous QA agents, indicating strong interest and existing demand"
     },
     "valid_json": true,
-    "latency_ms": 879,
+    "latency_ms": 490,
     "ids_real": true,
-    "cost": 0.000219
+    "cost": 0.0002454
    },
    {
     "id": "ft_card_fcaf4b40dd:competition",
     "dimension": "competition",
-    "target": 1.0,
+    "target": 2.0,
     "pred": {
-     "score": 2.0,
-     "confidence": 0.9,
+     "score": 3.0,
+     "confidence": 0.8,
      "evidence_ids": [
       "card_be8bac93a4#c0",
       "card_b78a406436#c0"
      ],
-     "reason": "Evidence shows existing QA agent products like Propolis and fastn, indicating several solid competitors with only small gaps"
+     "reason": "Evidence shows a few existing QA agent products like Propolis and fastn, indicating some competition but not a crowded market"
     },
     "valid_json": true,
-    "latency_ms": 1107,
+    "latency_ms": 564,
     "ids_real": true,
-    "cost": 0.00023534999999999997
+    "cost": 0.00023175
    },
    {
     "id": "ft_card_fcaf4b40dd:differentiation",
@@ -2659,16 +3415,16 @@
     "target": 1.0,
     "pred": {
      "score": 2.0,
-     "confidence": 0.8,
+     "confidence": 0.7,
      "evidence_ids": [
       "card_be8bac93a4#c0"
      ],
-     "reason": "Seldon is similar to Propolis's autonomous QA agents, offering only modest differences like plain\u2011English test specification"
+     "reason": "Seldon\u2019s behavioral QA agents are similar to Propolis\u2019s autonomous QA agents, offering only modest feature differences such as plain\u2011English test specification"
     },
     "valid_json": true,
-    "latency_ms": 486,
+    "latency_ms": 779,
     "ids_real": true,
-    "cost": 0.00021629999999999997
+    "cost": 0.0002283
    },
    {
     "id": "ft_card_fcaf4b40dd:feasibility",
@@ -2681,39 +3437,39 @@
      "reason": "Student lacks necessary programming skills and time to build AI-driven QA agents"
     },
     "valid_json": true,
-    "latency_ms": 5479,
+    "latency_ms": 415,
     "ids_real": false,
     "cost": 0.00018930000000000002
    },
    {
     "id": "ft_card_fcaf4b40dd:risk",
     "dimension": "risk",
-    "target": 2.0,
+    "target": 4.0,
     "pred": {
      "score": 3.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "The QA agents simulate user behavior, posing manageable privacy and consent risks requiring standard safeguards"
+     "reason": "The idea involves simulating user interactions which poses some privacy and consent considerations but can be managed with standard safeguards"
     },
     "valid_json": true,
-    "latency_ms": 1617,
+    "latency_ms": 369,
     "ids_real": false,
-    "cost": 0.00019245
+    "cost": 0.00018884999999999998
    },
    {
     "id": "ft_card_fcaf4b40dd:learning",
     "dimension": "learning",
-    "target": 5.0,
+    "target": 4.0,
     "pred": {
      "score": 4.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "The project requires many new technical skills beyond HTML, offering strong growth toward a portfolio goal"
+     "reason": "The project requires many new technical skills beyond the student's current HTML knowledge, offering strong growth toward a portfolio"
     },
     "valid_json": true,
-    "latency_ms": 1078,
+    "latency_ms": 717,
     "ids_real": false,
-    "cost": 0.00021014999999999999
+    "cost": 0.00020355
    },
    {
     "id": "ft_card_288f161155:demand_pain",
@@ -2726,9 +3482,9 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 1503,
+    "latency_ms": 742,
     "ids_real": false,
-    "cost": 0.0001779
+    "cost": 0.0001785
    },
    {
     "id": "ft_card_288f161155:competition",
@@ -2741,14 +3497,14 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 875,
+    "latency_ms": 398,
     "ids_real": false,
-    "cost": 0.00019905
+    "cost": 0.00019304999999999998
    },
    {
     "id": "ft_card_288f161155:differentiation",
     "dimension": "differentiation",
-    "target": 5.0,
+    "target": 0.0,
     "pred": {
      "score": 0.0,
      "confidence": 0.0,
@@ -2756,72 +3512,74 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 807,
+    "latency_ms": 5397,
     "ids_real": false,
-    "cost": 0.0002136
+    "cost": 0.00019739999999999997
    },
    {
     "id": "ft_card_288f161155:feasibility",
     "dimension": "feasibility",
-    "target": 4.0,
+    "target": 2.5,
     "pred": {
      "score": 4.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "The student\u2019s TypeScript skill and modest scope make the API comfortably achievable within the available time"
+     "reason": "Student's TypeScript skill and modest scope make the API comfortably achievable within available time"
     },
     "valid_json": true,
-    "latency_ms": 847,
+    "latency_ms": 705,
     "ids_real": false,
-    "cost": 0.000204
+    "cost": 0.0002004
    },
    {
     "id": "ft_card_288f161155:risk",
     "dimension": "risk",
-    "target": 5.0,
+    "target": 3.0,
     "pred": {
      "score": 4.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "Fetching public shared calendar URLs and exposing read\u2011only data poses minimal legal/ethical issues, requiring only standard privacy handling"
+     "reason": "read\u2011only use of shared calendar URLs poses only ordinary product risks, no legal or ethical violations"
     },
     "valid_json": true,
-    "latency_ms": 926,
+    "latency_ms": 410,
     "ids_real": false,
-    "cost": 0.00020055
+    "cost": 0.00019574999999999996
    },
    {
     "id": "ft_card_288f161155:learning",
     "dimension": "learning",
     "target": 3.0,
     "pred": {
-     "score": 3.0,
-     "confidence": 0.6,
+     "score": 0.0,
+     "confidence": 0.0,
      "evidence_ids": [],
-     "reason": "The project requires building a new read\u2011only API, parsing data and exposing endpoints, which adds several relevant skills beyond the student's existing TypeScript knowledge, aligning with their startup goal."
+     "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 949,
+    "latency_ms": 588,
     "ids_real": false,
-    "cost": 0.00021945
+    "cost": 0.00016964999999999998
    },
    {
     "id": "ft_card_4344b07555:demand_pain",
     "dimension": "demand_pain",
     "target": 2.0,
     "pred": {
-     "score": 1.0,
-     "confidence": 0.6,
+     "score": 3.0,
+     "confidence": 0.7,
      "evidence_ids": [
       "card_eb33df30b7#c0",
-      "card_8b6a157c24#c0"
+      "card_8b6a157c24#c0",
+      "card_25ce518363#c0",
+      "card_41eb41e53e#c0"
      ],
-     "reason": "only a few vague mentions of similar AI team tools, no clear strong demand evidence"
+     "reason": "multiple producthunt posts show several mentions of need for shared memory and always\u2011on AI agents, indicating real friction"
     },
     "valid_json": true,
-    "latency_ms": 1146,
+    "latency_ms": 877,
     "ids_real": true,
-    "cost": 0.00020925
+    "cost": 0.00022904999999999998
    },
    {
     "id": "ft_card_4344b07555:competition",
@@ -2838,30 +3596,30 @@
       "card_aec1e9eba8#c0",
       "card_b2aa0442f7#c0"
      ],
-     "reason": "evidence lists multiple existing products offering similar AI team/agent memory features, indicating several solid competitors and only small gaps"
+     "reason": "evidence shows multiple existing products offering AI team or memory solutions, indicating a crowded market with only small gaps"
     },
     "valid_json": true,
-    "latency_ms": 1243,
+    "latency_ms": 566,
     "ids_real": true,
-    "cost": 0.0002544
+    "cost": 0.00025079999999999997
    },
    {
     "id": "ft_card_4344b07555:differentiation",
     "dimension": "differentiation",
-    "target": 3.0,
+    "target": 1.5,
     "pred": {
-     "score": 2.0,
+     "score": 3.0,
      "confidence": 0.7,
      "evidence_ids": [
       "card_25ce518363#c0",
       "card_41eb41e53e#c0"
      ],
-     "reason": "Idea offers shared memory for AI team, which is similar to existing memory sync products, indicating only a small feature difference"
+     "reason": "MyClaw adds an always\u2011on multi\u2011model team with role\u2011based agents, a clearer segment difference than existing memory\u2011sync products"
     },
     "valid_json": true,
-    "latency_ms": 1164,
+    "latency_ms": 794,
     "ids_real": true,
-    "cost": 0.00026175
+    "cost": 0.00027614999999999996
    },
    {
     "id": "ft_card_4344b07555:feasibility",
@@ -2871,27 +3629,27 @@
      "score": 1.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "Student lacks required skills and time to implement multi\u2011model always\u2011on AI system"
+     "reason": "Student lacks required skills and time for complex multi\u2011model always\u2011on AI system"
     },
     "valid_json": true,
-    "latency_ms": 805,
+    "latency_ms": 887,
     "ids_real": false,
-    "cost": 0.00019815000000000002
+    "cost": 0.00019515
    },
    {
     "id": "ft_card_4344b07555:risk",
     "dimension": "risk",
-    "target": 5.0,
+    "target": 3.5,
     "pred": {
-     "score": 3.0,
+     "score": 4.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "The always\u2011on AI team with shared memory poses standard privacy and terms\u2011of\u2011service considerations but no obvious illegal or high\u2011liability aspects, suggesting manageable risk with proper safeguards."
+     "reason": "The concept involves standard AI agent integration without illegal or clearly harmful aspects, implying low to moderate risk."
     },
     "valid_json": true,
-    "latency_ms": 1081,
+    "latency_ms": 586,
     "ids_real": false,
-    "cost": 0.0002247
+    "cost": 0.0002019
    },
    {
     "id": "ft_card_4344b07555:learning",
@@ -2904,65 +3662,69 @@
      "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 764,
+    "latency_ms": 493,
     "ids_real": false,
-    "cost": 0.00017339999999999999
+    "cost": 0.00017399999999999997
    },
    {
     "id": "ft_card_d89a552e46:demand_pain",
     "dimension": "demand_pain",
-    "target": 4.0,
+    "target": 3.0,
     "pred": {
-     "score": 2.0,
-     "confidence": 0.6,
+     "score": 4.0,
+     "confidence": 0.8,
      "evidence_ids": [
       "card_a32a767d2b#c0",
       "card_989b5daffa#c2",
-      "card_3e7ef867e1#c0"
+      "card_3e7ef867e1#c0",
+      "card_47c7891224#c2",
+      "card_e57a04303f#c0"
      ],
-     "reason": "few related projects mention captioning short videos, indicating some interest but limited evidence of strong, widespread pain"
+     "reason": "multiple recent mentions across GitHub and HackerNews show strong interest in automated captioning for short videos"
     },
     "valid_json": true,
-    "latency_ms": 1111,
+    "latency_ms": 534,
     "ids_real": true,
-    "cost": 0.00023114999999999998
+    "cost": 0.00027614999999999996
    },
    {
     "id": "ft_card_d89a552e46:competition",
     "dimension": "competition",
     "target": 2.0,
     "pred": {
-     "score": 2.0,
-     "confidence": 0.7,
+     "score": 3.0,
+     "confidence": 0.8,
      "evidence_ids": [
       "card_a32a767d2b#c0",
+      "card_989b5daffa#c2",
       "card_3e7ef867e1#c0",
       "card_47c7891224#c2",
       "card_e57a04303f#c0"
      ],
-     "reason": "evidence shows multiple existing tools for video captioning, indicating several solid competitors and limited gaps"
+     "reason": "evidence shows several existing tools for video captioning, indicating some competition but likely gaps for animated word-by-word captions"
     },
     "valid_json": true,
-    "latency_ms": 957,
+    "latency_ms": 840,
     "ids_real": true,
-    "cost": 0.00025110000000000003
+    "cost": 0.0002937
    },
    {
     "id": "ft_card_d89a552e46:differentiation",
     "dimension": "differentiation",
-    "target": 2.5,
+    "target": 2.0,
     "pred": {
-     "score": 1.0,
-     "confidence": 0.8,
+     "score": 4.0,
+     "confidence": 0.78,
      "evidence_ids": [
-      "card_a32a767d2b#c0"
+      "card_a32a767d2b#c0",
+      "card_3e7ef867e1#c0"
      ],
-     "reason": "existing tools already generate captioned shorts, making this idea only a minor cosmetic variation"
+     "reason": "existing tools generate captioned shorts but not animated word\u2011by\u2011word captions, showing a clear differentiating feature"
     },
     "valid_json": true,
-    "latency_ms": 820,
+    "latency_ms": 491,
     "ids_real": true,
-    "cost": 0.00020745
+    "cost": 0.00024944999999999996
    },
    {
     "id": "ft_card_d89a552e46:feasibility",
@@ -2972,45 +3734,45 @@
      "score": 4.0,
      "confidence": 0.9,
      "evidence_ids": [
-      "card_989b5daffa#c2",
-      "card_a32a767d2b#c0"
+      "card_a32a767d2b#c0",
+      "card_3e7ef867e1#c0"
      ],
-     "reason": "Existing open-source tools and simple web animation stack match the student's python/react skills and time budget"
+     "reason": "Existing open-source video caption tools indicate the student\u2019s python/react skills can build a working version within the available time"
     },
     "valid_json": true,
-    "latency_ms": 1540,
+    "latency_ms": 1245,
     "ids_real": true,
-    "cost": 0.00023864999999999997
+    "cost": 0.00022305
    },
    {
     "id": "ft_card_d89a552e46:risk",
     "dimension": "risk",
     "target": 4.0,
     "pred": {
-     "score": 4.0,
+     "score": 3.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "The idea involves creating captions for user-provided short videos, posing only standard product risks with no apparent legal or ethical issues."
+     "reason": "the concept involves standard captioning with manageable privacy and copyright considerations, no clear illegal aspects"
     },
     "valid_json": true,
-    "latency_ms": 900,
+    "latency_ms": 390,
     "ids_real": false,
-    "cost": 0.0002106
+    "cost": 0.0001944
    },
    {
     "id": "ft_card_d89a552e46:learning",
     "dimension": "learning",
     "target": 3.0,
     "pred": {
-     "score": 3.0,
-     "confidence": 0.6,
+     "score": 0.0,
+     "confidence": 0.0,
      "evidence_ids": [],
-     "reason": "The project requires new animation and video processing skills beyond the student's current python/react knowledge, offering several relevant skill gains for their portfolio"
+     "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 1216,
+    "latency_ms": 450,
     "ids_real": false,
-    "cost": 0.00026010000000000003
+    "cost": 0.0002049
    },
    {
     "id": "ft_card_3ba4c20f1d:demand_pain",
@@ -3020,34 +3782,33 @@
      "score": 2.0,
      "confidence": 0.6,
      "evidence_ids": [
-      "card_4112db85a3#c0",
-      "card_5e7c787e28#c0"
+      "card_4112db85a3#c0"
      ],
-     "reason": "few mentions of time\u2011tracking alternatives indicate some interest but limited evidence of strong, frequent pain"
+     "reason": "Only a single mention of replacing time\u2011tracking SaaS due to cost indicates limited but present pain"
     },
     "valid_json": true,
-    "latency_ms": 2692,
+    "latency_ms": 619,
     "ids_real": true,
-    "cost": 0.0002316
+    "cost": 0.0002268
    },
    {
     "id": "ft_card_3ba4c20f1d:competition",
     "dimension": "competition",
     "target": 2.0,
     "pred": {
-     "score": 2.0,
+     "score": 2.5,
      "confidence": 0.7,
      "evidence_ids": [
       "card_4112db85a3#c0",
       "card_563562ef28#c0",
       "card_5e7c787e28#c0"
      ],
-     "reason": "Existing time\u2011tracking and invoicing tools (including open\u2011source and SaaS options) indicate a crowded market with only small gaps"
+     "reason": "evidence shows multiple existing time\u2011tracking and invoicing tools, indicating several solid competitors with only small gaps"
     },
     "valid_json": true,
-    "latency_ms": 976,
+    "latency_ms": 668,
     "ids_real": true,
-    "cost": 0.00024615
+    "cost": 0.00025275
    },
    {
     "id": "ft_card_3ba4c20f1d:differentiation",
@@ -3055,17 +3816,17 @@
     "target": 2.0,
     "pred": {
      "score": 3.0,
-     "confidence": 0.8,
+     "confidence": 0.7,
      "evidence_ids": [
       "card_5e7c787e28#c0",
       "card_3e81a215fe#c1"
      ],
-     "reason": "Existing tools are free/open source or require accounts, while Weft offers a pay\u2011once offline solution without an account, a clear segment difference"
+     "reason": "offers a pay\u2011once offline tracker without accounts, a clear segment difference from existing free/open\u2011source offline tools"
     },
     "valid_json": true,
-    "latency_ms": 1443,
+    "latency_ms": 671,
     "ids_real": true,
-    "cost": 0.0002877
+    "cost": 0.0002655
    },
    {
     "id": "ft_card_3ba4c20f1d:feasibility",
@@ -3073,17 +3834,14 @@
     "target": 4.0,
     "pred": {
      "score": 4.0,
-     "confidence": 0.9,
-     "evidence_ids": [
-      "card_563562ef28#c0",
-      "card_5e7c787e28#c0"
-     ],
-     "reason": "Existing TypeScript time\u2011tracking projects show the core tech is within the student\u2019s skill set, and with 320\u202fh and a 3\u2011person team the scope is comfortably achievable"
+     "confidence": 0.6,
+     "evidence_ids": [],
+     "reason": "With 320 hours, a team of 3 and TS/SQL/design skills, building an offline time\u2011tracking and invoicing app is comfortably achievable"
     },
     "valid_json": true,
-    "latency_ms": 1688,
-    "ids_real": true,
-    "cost": 0.00022109999999999995
+    "latency_ms": 699,
+    "ids_real": false,
+    "cost": 0.0002013
    },
    {
     "id": "ft_card_3ba4c20f1d:risk",
@@ -3093,27 +3851,27 @@
      "score": 5.0,
      "confidence": 0.6,
      "evidence_ids": [],
-     "reason": "offline, pay-once tool with no account poses essentially no legal, ethical or platform risk"
+     "reason": "offline pay\u2011once tool with no accounts poses essentially no legal, ethical or platform risks"
     },
     "valid_json": true,
-    "latency_ms": 905,
+    "latency_ms": 497,
     "ids_real": false,
-    "cost": 0.00020204999999999998
+    "cost": 0.00021045
    },
    {
     "id": "ft_card_3ba4c20f1d:learning",
     "dimension": "learning",
-    "target": 3.5,
+    "target": 3.0,
     "pred": {
-     "score": 3.0,
-     "confidence": 0.6,
+     "score": 0.0,
+     "confidence": 0.0,
      "evidence_ids": [],
-     "reason": "Building an offline, pay-once invoicing app will require new skills like offline data handling, payment integration, and deployment beyond the student's current TypeScript, SQL, and design experience"
+     "reason": "abstained: no supporting evidence"
     },
     "valid_json": true,
-    "latency_ms": 1001,
+    "latency_ms": 746,
     "ids_real": false,
-    "cost": 0.00025515
+    "cost": 0.00019755
    }
   ]
  }

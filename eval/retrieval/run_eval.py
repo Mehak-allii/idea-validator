@@ -117,8 +117,8 @@ def live(out_csv: str, embedder, reranker) -> None:
 
 def score(judge_csv: str) -> dict:
     judged = {(r["query"], r["card_id"]): r["relevant (1/0)"].strip()
-              for r in csv.DictReader(open(judge_csv, newline=""))}
-    results = list(csv.DictReader(open(judge_csv.replace(".csv", "_results.csv"), newline="")))
+              for r in csv.DictReader(open(judge_csv, newline="", encoding="utf-8-sig"))}
+    results = list(csv.DictReader(open(judge_csv.replace(".csv", "_results.csv"), newline="", encoding="utf-8-sig")))
     res = {}
     for mode in MODES:
         by_q: dict[str, list[int]] = {}

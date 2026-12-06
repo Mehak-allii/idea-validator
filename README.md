@@ -1,11 +1,12 @@
 # Idea Generator with Go / No-Go
-CS4032 project by Mehak and Roshail - Software Construction and Development.
->>>>>>> 939c10c77bd5945fc2b379a3b3b4905f83d36e53
+
+CS4032 Software Construction and Development, semester project.
 An interactive multi-agent system that proposes and validates student project ideas.
 It returns **GO / PIVOT / NO-GO / INSUFFICIENT EVIDENCE**, with evidence, from a deterministic Verdict Engine (M11).
 
 - Machine setup (Windows + WSL Ubuntu, everything on D:): see [`docs/SETUP-WINDOWS.md`](docs/SETUP-WINDOWS.md)
-- Architecture and module list: see the report in `docs/`
+- Report (PDF): [`docs/report/report.pdf`](docs/report/report.pdf) · decisions: [`docs/decisions/`](docs/decisions/) · AI-usage log: [`docs/ai-usage-log.md`](docs/ai-usage-log.md) · contribution: [`docs/contribution.md`](docs/contribution.md)
+- Team: Mehak Ali (24i-3155, lead) · Roshail Ahmad (24i-3163)
 
 ## Modules → services
 
@@ -17,12 +18,12 @@ It returns **GO / PIVOT / NO-GO / INSUFFICIENT EVIDENCE**, with evidence, from a
 | M4 Scouts (CronJobs) | `services/scouts` | `idea-scouts` |
 | M5 Tool Layer (only route to the internet) | `services/tools` | `idea-tools` |
 | M6 Knowledge Base (RAG) | `services/kb` | `idea-kb` |
-| M6i Ingestion jobs | `jobs/ingestion` | (Phase 2) |
+| M6i Ingestion jobs | `jobs/ingestion` | `idea-ingestion` |
 | M7 Niche & Trend Analyst | `services/analyst` | `idea-analyst` |
 | M8 Idea Generator agents | `services/ideation` | `idea-ideation` |
 | M9 Validation agents | `services/validators` | `idea-validators` |
 | M10 Scoring model server | `services/scorer` | `idea-scorer` |
-| M10t Fine-tuning pipeline | `jobs/finetune` | (Phase 4) |
+| M10t Fine-tuning pipeline | `jobs/finetune` (Colab notebook, weights in GitHub Release `m10-r1`) | |
 | M11 Verdict Engine | `services/verdict` | `idea-verdict` |
 | M12 Critic & Guardrails | `services/critic` | `idea-critic` |
 | M13 AgenticOps | `services/agentops` | `idea-agentops` |
@@ -46,7 +47,7 @@ docker compose down
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 ./scripts/lint.sh        # ruff + mypy
-./scripts/test_all.sh    # unit tests for every service (Verdict Engine: 26 tests)
+./scripts/test_all.sh    # unit + behaviour tests for every service and job (140+ tests)
 ```
 
 ## Deploy to Kubernetes (minikube)
@@ -109,3 +110,16 @@ The rules live in `config/verdict.json`. They are deployed as the `verdict-confi
 
 See `docs/contribution.md` and `docs/ai-usage-log.md`.
 
+## Evaluation and operations
+
+```bash
+./scripts/run_eval_job.sh $(git rev-parse --short=7 HEAD) 8     # agent evaluation Job (8 labelled ideas + 4 behaviour tests)
+python eval/agent/tune_thresholds.py eval/results/agent_eval_*.json   # verdict tuning, before/after matrices
+python eval/retrieval/run_eval.py --fixture-memory                 # retrieval quality on the fixture
+./scripts/netpol_test.sh                                           # only M5 reaches the internet
+./scripts/hpa_demo.sh 4                                            # load the gateway, watch the HPA scale
+./scripts/resources_report.sh                                      # kubectl top -> requests/limits
+kubectl -n idea-validator port-forward svc/agentops 8013:8000      # dashboard: http://localhost:8013/dashboard
+```
+
+Results are in `eval/results/`: `agent_eval_*.json`, `threshold_tuning.md`, `finetune_comparison.md`, `resources.md`, `live_judgments.csv`.
