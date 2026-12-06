@@ -107,6 +107,9 @@ class EngineConfig(BaseModel):
     min_confidence: float = 0.5
     sensitivity_weight_pct: float = 0.20
     sensitivity_score_delta: float = 1.0
+    min_sources: int = 3          # evidence gate: independent sources needed
+    min_platforms: int = 2        # evidence gate: platforms needed
+    effort_slack: float = 1.0     # feasibility gate: allow est. effort up to available hours x slack
     weight_presets: dict[str, dict[str, float]] = DEFAULT_PRESETS
     engine_version: str = "m11@v1"
     weights_version: str = "w1"
