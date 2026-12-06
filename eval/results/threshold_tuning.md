@@ -1,32 +1,36 @@
-# Threshold tuning (32 labelled runs from 3 eval file(s))
-## Current: T_go=70, T_no=50 → accuracy 0.094
+# Verdict tuning (16 labelled runs, 16 replayed exactly through M11, 1 eval file(s))
+
+## Before: t_go=70, t_no=50, min_sources=3, min_platforms=2, effort_slack=1.0 → accuracy 0.375, false GO on NO-GO ideas: 0
+
 | expected \ got | GO | PIVOT | NO-GO | INSUFFICIENT_EVIDENCE |
 |---|---|---|---|---|
-| GO | 0 | 0 | 1 | 1 |
-| PIVOT | 0 | 0 | 1 | 1 |
-| NO-GO | 0 | 0 | 0 | 2 |
+| GO | 0 | 1 | 0 | 3 |
+| PIVOT | 0 | 1 | 3 | 1 |
+| NO-GO | 0 | 0 | 2 | 2 |
 | INSUFFICIENT_EVIDENCE | 0 | 0 | 0 | 3 |
 
-## Best: T_go=70, T_no=50 → accuracy 0.094
+## After (best): t_go=60, t_no=50, min_sources=3, min_platforms=2, effort_slack=1.0 → accuracy 0.438, false GO on NO-GO ideas: 0
+
 | expected \ got | GO | PIVOT | NO-GO | INSUFFICIENT_EVIDENCE |
 |---|---|---|---|---|
-| GO | 0 | 0 | 1 | 1 |
-| PIVOT | 0 | 0 | 1 | 1 |
-| NO-GO | 0 | 0 | 0 | 2 |
+| GO | 1 | 0 | 0 | 3 |
+| PIVOT | 0 | 1 | 3 | 1 |
+| NO-GO | 0 | 0 | 2 | 2 |
 | INSUFFICIENT_EVIDENCE | 0 | 0 | 0 | 3 |
 
-## All settings (top 10)
-| T_go | T_no | accuracy |
-|---|---|---|
-| 70 | 50 | 0.094 |
-| 65 | 50 | 0.094 |
-| 70 | 45 | 0.094 |
-| 70 | 55 | 0.094 |
-| 75 | 50 | 0.094 |
-| 60 | 50 | 0.094 |
-| 65 | 45 | 0.094 |
-| 65 | 55 | 0.094 |
-| 70 | 40 | 0.094 |
-| 70 | 60 | 0.094 |
+## Top 10 settings (fewest false GOs, then accuracy, then closest to current)
 
-Decision: keep the current thresholds (with only 32 labelled ideas, a change of one or two ideas is noise; re-check after more runs).
+| t_go | t_no | min_sources | min_platforms | effort_slack | accuracy | false GO |
+|---|---|---|---|---|---|---|
+| 60 | 50 | 3 | 2 | 1.0 | 0.438 | 0 |
+| 60 | 45 | 3 | 2 | 1.0 | 0.438 | 0 |
+| 60 | 55 | 3 | 2 | 1.0 | 0.438 | 0 |
+| 60 | 50 | 3 | 2 | 1.25 | 0.438 | 0 |
+| 60 | 40 | 3 | 2 | 1.0 | 0.438 | 0 |
+| 60 | 45 | 3 | 2 | 1.25 | 0.438 | 0 |
+| 60 | 55 | 3 | 2 | 1.25 | 0.438 | 0 |
+| 60 | 50 | 3 | 2 | 1.5 | 0.438 | 0 |
+| 60 | 40 | 3 | 2 | 1.25 | 0.438 | 0 |
+| 60 | 45 | 3 | 2 | 1.5 | 0.438 | 0 |
+
+Decision: apply t_go=60 in config/verdict.json. With 16 labelled ideas each idea is 6% of accuracy, so only clear gains are applied, and the values are re-checked on the next evaluation.

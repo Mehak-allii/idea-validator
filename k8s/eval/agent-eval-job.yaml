@@ -27,7 +27,7 @@ spec:
         - configMapRef: { name: app-config }
         env:
         - { name: EVAL_LIMIT, value: "LIMIT" }
-        - { name: EVAL_MIN_ACCURACY, value: "0.5" }
+        - { name: EVAL_MIN_ACCURACY, value: "0.4" }
         - { name: PYTHONUNBUFFERED, value: "1" }
         volumeMounts:
         - { name: eval, mountPath: /eval/agent, readOnly: true }

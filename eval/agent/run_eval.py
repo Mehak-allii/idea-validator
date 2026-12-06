@@ -58,7 +58,8 @@ def run_item(item: dict, profile: dict) -> dict:
     return {"id": item["id"], "title": item["idea"]["title"], "expected": item["expected"], "got": got,
             "score": v.get("score"), "confidence": v.get("confidence"), "stability": v.get("stability"),
             "dims": {s["dimension"]: s["score"] for s in run.get("scores", [])}, "run_id": run.get("run_id"),
-            "status": run["status"], "error": run.get("error"), "seconds": round(time.time() - t0, 1),
+            "status": run["status"], "error": run.get("error"), "reason": v.get("reason"), "gates": v.get("gates"),
+            "verdict_request": run.get("verdict_request"), "seconds": round(time.time() - t0, 1),
             "tokens": (run.get("budget") or {}).get("spent", {}).get("tokens")}
 
 
@@ -124,7 +125,7 @@ def main() -> int:
     acc = round(sum(r["expected"] == r["got"] for r in rows) / len(rows), 3) if rows else None
     near = round(sum(r["expected"] == r["got"] or {r["expected"], r["got"]} <= {"GO", "PIVOT"} for r in rows) / len(rows), 3) if rows else None
     false_go = sum(r["expected"] == "NO-GO" and r["got"] == "GO" for r in rows)
-    passed = (acc is None or acc >= a.min_accuracy) and all(b["passed"] for b in beh)
+    passed = (acc is None or acc >= a.min_accuracy) and false_go == 0 and all(b["passed"] for b in beh)
     report = {"created": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(rows), "accuracy": acc,
               "accuracy_go_pivot_merged": near,
               "false_go_on_no_go": false_go, "min_accuracy": a.min_accuracy, "passed": passed, "labels": LABELS + ["OTHER"],
