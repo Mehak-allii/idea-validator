@@ -1,6 +1,5 @@
-# Idea Generator with Go / No-Go
+# Validora with Go / No-Go
 
-CS4032 Software Construction and Development, semester project.
 An interactive multi-agent system that proposes and validates student project ideas.
 It returns **GO / PIVOT / NO-GO / INSUFFICIENT EVIDENCE**, with evidence, from a deterministic Verdict Engine (M11).
 
@@ -20,8 +19,8 @@ It returns **GO / PIVOT / NO-GO / INSUFFICIENT EVIDENCE**, with evidence, from a
 | M6 Knowledge Base (RAG) | `services/kb` | `idea-kb` |
 | M6i Ingestion jobs | `jobs/ingestion` | `idea-ingestion` |
 | M7 Niche & Trend Analyst | `services/analyst` | `idea-analyst` |
-| M8 Idea Generator agents | `services/ideation` | `idea-ideation` |
-| M9 Validation agents | `services/validators` | `idea-validators` |
+| M8 Validora agents | `services/ideation` | `idea-ideation` |
+| M9 Validation agents | `services/validators` | `Validora` |
 | M10 Scoring model server | `services/scorer` | `idea-scorer` |
 | M10t Fine-tuning pipeline | `jobs/finetune` (Colab notebook, weights in GitHub Release `m10-r1`) | |
 | M11 Verdict Engine | `services/verdict` | `idea-verdict` |
